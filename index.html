@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>おやこ えいご だいほん</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#16323D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="えいごだいほん">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF3F1;--card:#fff;--ink:#16323D;--sub:#6C8791;--line:#CFDEDA;
+  --stamp:#E0452C;--teal:#0E9B8C;--gold:#F0B429;--grid:#DDE8E5;--a:#3E7CB1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Yu Gothic UI',sans-serif;
+  color:var(--ink);background:var(--paper);min-height:100vh;
+  padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px)
+          calc(env(safe-area-inset-bottom) + 44px) calc(env(safe-area-inset-left) + 12px);
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;
+}
+.wrap{max-width:560px;margin:0 auto}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.logo{font-weight:900;font-size:18px;line-height:1.2}.logo em{font-style:normal;color:var(--stamp)}
+.starbox{background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.tabs{display:flex;gap:5px;margin-bottom:14px}
+.tab{flex:1;padding:10px 2px;border:2px solid var(--line);background:#fff;border-radius:12px;
+  font-family:inherit;font-weight:700;font-size:12px;color:var(--sub);cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 0 var(--line)}
+.grid{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.lbl{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:8px;letter-spacing:.06em;line-height:1.5}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;padding:11px 3px;border-radius:12px;border:2px solid var(--line);background:#fff;
+  font-family:inherit;font-weight:900;font-size:13px;color:var(--sub);cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;
+  font-family:inherit;font-size:17px;font-weight:500;color:var(--ink);background:#fff;resize:vertical}
+textarea:focus,input:focus{outline:3px solid rgba(14,155,140,.3);border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;
+  font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{width:100%;padding:15px 8px;border:none;border-radius:14px;background:var(--stamp);color:#fff;
+  font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #B3341F}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #B3341F}
+.btn:disabled{background:#B9C9C6;box-shadow:0 4px 0 #9AAAA7}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 #0A7167}.btn.teal:active{box-shadow:0 1px 0 #0A7167}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.row{display:flex;gap:8px;margin-top:10px}
+.model{background:#FFFDF6;border:3px solid var(--gold);border-radius:16px;padding:14px 12px;text-align:center;margin:10px 0;cursor:pointer}
+.model .en{font-family:Verdana,'DejaVu Sans',sans-serif;font-size:25px;font-weight:700;line-height:1.3;word-break:break-word}
+.model .kn{font-size:13px;color:var(--teal);font-weight:700;margin-top:5px}
+.model .jp{font-size:13px;color:var(--sub);font-weight:700;margin-top:6px;border-top:2px dashed var(--line);padding-top:7px}
+.model.sm{margin-top:12px}.model.sm .en{font-size:20px}
+.bub{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start}
+.bub.me{flex-direction:row-reverse}
+.who{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#fff;background:var(--a)}
+.bub.me .who{background:var(--stamp)}
+.balloon{background:#F5F9F8;border:2px solid var(--line);border-radius:14px;padding:9px 12px;max-width:80%;cursor:pointer}
+.bub.me .balloon{background:#FDF3F1;border-color:#F0C7BE}
+.balloon .en{font-family:Verdana,'DejaVu Sans',sans-serif;font-size:17px;font-weight:700;line-height:1.35}
+.balloon .kn{font-size:11px;color:var(--teal);font-weight:700;margin-top:2px}
+.balloon .jp{font-size:12px;color:var(--sub);font-weight:700;margin-top:3px;line-height:1.5}
+.balloon.now{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,.3)}
+.balloon.done{border-color:var(--teal)}
+.sentence{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin:8px 0 4px}
+.tile{border:none;background:transparent;cursor:pointer;padding:4px 2px;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;border-radius:8px}
+.tile .ruby{font-size:11px;color:var(--teal);font-weight:700}
+.tile .en{font-family:Verdana,sans-serif;font-size:22px;font-weight:700}
+.tile .mean{font-size:11px;color:var(--sub);font-weight:700;margin-top:2px}
+.key{background:#F2F8F6;border:2px solid #CDE6E0;border-left:8px solid var(--teal);border-radius:12px;padding:11px 12px;margin-top:8px;cursor:pointer}
+.key .ke{font-family:Verdana,sans-serif;font-size:18px;font-weight:700}
+.key .kj{font-size:14px;font-weight:900;margin-top:3px}
+.key .kw{font-size:12px;color:var(--sub);font-weight:700;margin-top:3px;line-height:1.5}
+.prog{display:flex;gap:4px;margin-bottom:12px}
+.pg{flex:1;height:8px;border-radius:4px;background:#DCE7E4}
+.pg.on{background:var(--gold)}.pg.cur{background:var(--stamp)}
+.tip{background:#FFF7E3;border:2px solid #F6DFA6;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:10px;line-height:1.6}
+.dots{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.dot{width:24px;height:24px;border-radius:50%;border:3px solid var(--line);background:#fff}
+.dot.fill{background:var(--gold);border-color:#D69B12}
+.mic{width:100%;padding:22px 8px;border-radius:16px;border:3px dashed var(--line);background:#fff;
+  font-family:inherit;font-weight:900;font-size:17px;color:var(--ink);cursor:pointer}
+.mic.live{border-style:solid;border-color:var(--stamp);color:var(--stamp);animation:pulse 1s infinite}
+@keyframes pulse{50%{background:#FDF0ED}}
+.dictbox{border:3px dashed var(--teal);border-radius:16px;padding:12px;background:#F7FCFB}
+.dictbox input{border-color:var(--teal);font-family:Verdana,sans-serif;font-size:18px}
+.judge{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.jw{font-family:Verdana,sans-serif;font-size:19px;font-weight:700;padding:3px 8px;border-radius:8px}
+.jw.ok{background:#DEF3EF;color:#0A7167}.jw.near{background:#FFF2CE;color:#9A6E06}
+.jw.miss{background:#FBE3DF;color:#B3341F;text-decoration:line-through}
+.stamp{margin:12px auto 4px;width:104px;height:104px;border-radius:50%;border:5px double var(--stamp);
+  color:var(--stamp);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;transform:rotate(-9deg);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp .s1{font-size:21px}.stamp .s2{font-size:11px;letter-spacing:.1em;margin-top:2px}
+@keyframes pop{from{transform:scale(.4) rotate(30deg);opacity:0}}
+.fb{background:#F2F8F6;border:2px solid #CDE6E0;border-radius:12px;padding:12px;margin-top:12px}
+.fb .p{font-weight:900;font-size:15px;color:var(--teal)}
+.fb .h{font-size:13px;font-weight:700;margin-top:5px;line-height:1.6}
+.err{background:#FBE3DF;border:2px solid #F0B9AF;color:#B3341F;border-radius:12px;padding:10px;font-size:13px;font-weight:700;margin-top:10px;line-height:1.6}
+.note{font-size:12px;color:var(--sub);font-weight:700;line-height:1.7;margin-top:12px}
+.vsel{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px;font-family:inherit;
+  font-size:16px;font-weight:700;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
+.vsel:focus{outline:3px solid rgba(14,155,140,.3);border-color:var(--teal)}
+.mini{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);flex:none}
+.empty{text-align:center;color:var(--sub);font-weight:700;font-size:14px;padding:28px 8px;line-height:1.8}
+.spin{display:inline-block;width:15px;height:15px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead .m{font-weight:900;font-size:17px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cw{text-align:center;font-size:11px;font-weight:700;color:var(--sub);padding-bottom:4px}
+.cw.sun{color:var(--stamp)}.cw.sat{color:var(--a)}
+.cd{aspect-ratio:1;border:2px solid transparent;border-radius:10px;background:#F5F9F8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;padding:0}
+.cd.blank{background:transparent;cursor:default}
+.cd.has{background:#fff;border-color:var(--teal)}
+.cd.today{box-shadow:0 0 0 3px rgba(240,180,41,.55)}
+.cd.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cd .mk{font-size:9px;line-height:1;margin-top:2px;color:var(--gold)}
+.daybox{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.rec{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.rec .t{font-weight:900;font-size:15px}
+.rec .s{font-size:11px;color:var(--sub);font-weight:700;margin-top:2px}
+.ph{border:2px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+.ph .body{flex:1;min-width:0}
+.ph .en{font-family:Verdana,sans-serif;font-size:17px;font-weight:700;line-height:1.35;word-break:break-word}
+.ph .kn{font-size:11px;color:var(--teal);font-weight:700;margin-top:2px}
+.ph .jp{font-size:12px;color:var(--sub);font-weight:700;margin-top:3px}
+.ph .meta{font-size:11px;color:var(--sub);font-weight:700;margin-top:5px}
+.badge{display:inline-block;background:#F2F8F6;border:1px solid #CDE6E0;border-radius:999px;padding:1px 8px;margin-right:5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ===================================================================
+   おやこ えいご だいほん  v3
+   - 自分の言葉を起点に台本化（自己生成効果）
+   - 英文つねに表示 ＋ カギ表現の意味解説
+   - こよみに毎日の記録を蓄積、過去へ遡れる
+   - 使った英語表現をぜんぶ一覧・検索
+   =================================================================== */
+
+const LSKEY = 'oyako-eigo:v3';
+const OLDKEY= 'oyako-eigo:v2';
+
+const SCENES = ['朝おきて','朝ごはん','学校へ行く前','学校から帰って','おやつの時間',
+                '宿題をする','公園であそぶ','買い物に行く','お風呂に入る','寝る前'];
+const WD = ['日','月','火','水','木','金','土'];
+
+/* ===== 内蔵台本パック（AI不要・完全無料で動く） ===== */
+const PACKS = [
+ {title:'朝おきて', lines:[
+  {sp:'A',jp:'おはよう。よく寝られた？',en:'Good morning. Did you sleep well?',kana:'グッモーニン ディジュ スリープ ウェル'},
+  {sp:'B',jp:'おはよう。まだねむいよ。',en:'Good morning. I am still sleepy.',kana:'グッモーニン アイム スティル スリーピー'},
+  {sp:'A',jp:'起きる時間だよ。',en:'It is time to get up.',kana:'イッツ タイム トゥ ゲラップ'},
+  {sp:'B',jp:'あと5分ちょうだい。',en:'Five more minutes, please.',kana:'ファイブ モア ミニッツ プリーズ'},
+  {sp:'A',jp:'だめ。朝ごはんできてるよ。',en:'No. Breakfast is ready.',kana:'ノー ブレックファスト イズ レディ'},
+  {sp:'B',jp:'わかった。いま行く。',en:'OK. I am coming.',kana:'オーケー アイム カミン'}]},
+ {title:'朝ごはん', lines:[
+  {sp:'A',jp:'何が食べたい？',en:'What do you want to eat?',kana:'ワッ ドゥ ユー ワナ イート'},
+  {sp:'B',jp:'ごはんとたまごがいい。',en:'I want rice and eggs.',kana:'アイ ワン ライス アンド エッグズ'},
+  {sp:'A',jp:'はい、どうぞ。',en:'Here you are.',kana:'ヒア ユー アー'},
+  {sp:'B',jp:'ありがとう。おいしそう。',en:'Thank you. It looks good.',kana:'サンキュー イッ ルックス グッド'},
+  {sp:'A',jp:'牛乳ものんでね。',en:'Drink your milk, too.',kana:'ドリンク ユア ミルク トゥー'},
+  {sp:'B',jp:'食べおわったよ。おいしかった。',en:'I finished. It was good.',kana:'アイ フィニッシュト イッ ワズ グッド'}]},
+ {title:'学校へ行く前', lines:[
+  {sp:'A',jp:'ぜんぶ持った？',en:'Do you have everything?',kana:'ドゥ ユー ハブ エブリシング'},
+  {sp:'B',jp:'うん。かばんは用意したよ。',en:'Yes. My bag is ready.',kana:'イエス マイ バッグ イズ レディ'},
+  {sp:'A',jp:'水とうを忘れないでね。',en:'Do not forget your water.',kana:'ドン フォゲッ ユア ウォーラー'},
+  {sp:'B',jp:'うん。持ってるよ。',en:'OK. I have it.',kana:'オーケー アイ ハブ イッ'},
+  {sp:'A',jp:'いってらっしゃい。',en:'Have a nice day.',kana:'ハブ ア ナイス デイ'},
+  {sp:'B',jp:'いってきます。',en:'See you later.',kana:'シー ユー レイラー'}]},
+ {title:'学校から帰って', lines:[
+  {sp:'A',jp:'おかえり。学校どうだった？',en:'Welcome home. How was school?',kana:'ウェルカム ホーム ハウ ワズ スクール'},
+  {sp:'B',jp:'楽しかった。サッカーしたよ。',en:'It was fun. I played soccer.',kana:'イッ ワズ ファン アイ プレイド サッカー'},
+  {sp:'A',jp:'いいね。おなかすいた？',en:'That is great. Are you hungry?',kana:'ザッツ グレイト アー ユー ハングリー'},
+  {sp:'B',jp:'うん。おやつ食べていい？',en:'Yes. Can I have a snack?',kana:'イエス キャナイ ハブ ア スナック'},
+  {sp:'A',jp:'いいよ。先に手を洗ってね。',en:'Sure. Wash your hands first.',kana:'シュア ウォッシュ ユア ハンズ ファースト'},
+  {sp:'B',jp:'うん。洗ってくる。',en:'OK. I will wash them.',kana:'オーケー アイル ウォッシュ ゼム'}]},
+ {title:'公園であそぶ', lines:[
+  {sp:'A',jp:'外に行きたい？',en:'Do you want to go outside?',kana:'ドゥ ユー ワナ ゴー アウトサイド'},
+  {sp:'B',jp:'うん！サッカーしたい。',en:'Yes! I want to play soccer.',kana:'イエス アイ ワナ プレイ サッカー'},
+  {sp:'A',jp:'公園に行こう。',en:'Let us go to the park.',kana:'レッツ ゴー トゥ ザ パーク'},
+  {sp:'B',jp:'ボール持っていっていい？',en:'Can I bring my ball?',kana:'キャナイ ブリング マイ ボール'},
+  {sp:'A',jp:'いいよ。気をつけてね。',en:'Sure. Be careful, OK?',kana:'シュア ビー ケアフル オーケー'},
+  {sp:'B',jp:'うん。たのしい！',en:'I will. This is fun!',kana:'アイ ウィル ジス イズ ファン'}]},
+ {title:'寝る前', lines:[
+  {sp:'A',jp:'もう寝る時間だよ。',en:'It is time for bed.',kana:'イッツ タイム フォー ベッド'},
+  {sp:'B',jp:'本を1さつ読んでいい？',en:'Can I read one book?',kana:'キャナイ リード ワン ブック'},
+  {sp:'A',jp:'いいよ。1さつだけね。',en:'OK. Just one book.',kana:'オーケー ジャス ワン ブック'},
+  {sp:'B',jp:'ありがとう。これ好き。',en:'Thank you. I like this one.',kana:'サンキュー アイ ライク ジス ワン'},
+  {sp:'A',jp:'おやすみ。いい夢を。',en:'Good night. Sweet dreams.',kana:'グッナイト スウィート ドリームズ'},
+  {sp:'B',jp:'おやすみ。またあした。',en:'Good night. See you tomorrow.',kana:'グッナイト シー ユー トゥモロー'}]}
+];
+
+/* ===== 内蔵ミニ辞書（AIが使えないときの単語表示に使う） ===== */
+const DICT = {
+ i:['ぼく・わたし','アイ'], you:['あなた','ユー'], we:['わたしたち','ウィー'], my:['ぼくの','マイ'], your:['あなたの','ユア'],
+ it:['それ','イッ'], this:['これ','ジス'], that:['それ','ザッ'], them:['それら','ゼム'], one:['1つ','ワン'],
+ am:['～です','アム'], is:['～です','イズ'], are:['～です','アー'], was:['～だった','ワズ'], be:['～になる','ビー'],
+ do:['する','ドゥ'], does:['する','ダズ'], did:['した','ディッ'], not:['～ない','ナッ'], no:['いいえ','ノー'], yes:['はい','イエス'],
+ can:['できる','キャン'], will:['～するつもり','ウィル'], want:['ほしい','ウォン'], to:['～へ','トゥ'], have:['持っている','ハブ'],
+ get:['手に入れる','ゲッ'], up:['上に','アップ'], go:['行く','ゴー'], come:['来る','カム'], coming:['行くところ','カミン'],
+ good:['よい','グッド'], morning:['朝','モーニン'], night:['夜','ナイト'], sleep:['ねむる','スリープ'], sleepy:['ねむい','スリーピー'],
+ well:['じょうずに','ウェル'], still:['まだ','スティル'], time:['時間','タイム'], five:['5','ファイブ'], more:['もっと','モア'],
+ minutes:['分','ミニッツ'], please:['おねがい','プリーズ'], breakfast:['朝ごはん','ブレックファスト'], ready:['じゅんびできた','レディ'],
+ ok:['オッケー','オーケー'], what:['なに','ワッ'], eat:['食べる','イート'], rice:['ごはん','ライス'], and:['そして','アンド'],
+ eggs:['たまご','エッグズ'], here:['ここ','ヒア'], thank:['ありがとう','サンク'], looks:['～に見える','ルックス'],
+ drink:['のむ','ドリンク'], milk:['ぎゅうにゅう','ミルク'], too:['～も','トゥー'], finished:['おわった','フィニッシュト'],
+ everything:['ぜんぶ','エブリシング'], bag:['かばん','バッグ'], forget:['わすれる','フォゲッ'], water:['水','ウォーラー'],
+ a:['1つの','ア'], an:['1つの','アン'], the:['その','ザ'], nice:['すてきな','ナイス'], day:['日','デイ'],
+ see:['会う・見る','シー'], later:['あとで','レイラー'], welcome:['ようこそ','ウェルカム'], home:['家','ホーム'],
+ how:['どう','ハウ'], school:['学校','スクール'], fun:['たのしい','ファン'], played:['あそんだ','プレイド'], play:['あそぶ','プレイ'],
+ soccer:['サッカー','サッカー'], great:['すごい','グレイト'], hungry:['おなかすいた','ハングリー'], snack:['おやつ','スナック'],
+ sure:['もちろん','シュア'], wash:['あらう','ウォッシュ'], hands:['手','ハンズ'], first:['さいしょに','ファースト'],
+ for:['～のために','フォー'], bed:['ベッド','ベッド'], read:['読む','リード'], book:['本','ブック'], just:['ちょうど','ジャス'],
+ like:['好き','ライク'], love:['大好き','ラブ'], sweet:['あまい','スウィート'], dreams:['ゆめ','ドリームズ'],
+ tomorrow:['あした','トゥモロー'], today:['きょう','トゥデイ'], yesterday:['きのう','イエスタデイ'],
+ outside:['そと','アウトサイド'], park:['公園','パーク'], bring:['持ってくる','ブリング'], ball:['ボール','ボール'],
+ careful:['気をつけて','ケアフル'], us:['わたしたちを','アス'], of:['～の','オブ'], in:['～の中','イン'], on:['～の上','オン'],
+ at:['～で','アット'], with:['～と','ウィズ'], but:['でも','バット'], so:['だから','ソー'], very:['とても','ベリー'],
+ really:['ほんとうに','リアリー'], again:['もういちど','アゲイン'], now:['いま','ナウ'], there:['そこ','ゼア'],
+ where:['どこ','ウェア'], when:['いつ','ウェン'], who:['だれ','フー'], why:['なぜ','ワイ'], because:['なぜなら','ビコーズ'],
+ need:['ひつよう','ニード'], help:['たすける','ヘルプ'], look:['見る','ルック'], make:['つくる','メイク'], take:['とる','テイク'],
+ give:['あげる','ギブ'], say:['言う','セイ'], know:['知っている','ノウ'], think:['思う','シンク'], feel:['かんじる','フィール'],
+ run:['はしる','ラン'], jump:['ジャンプする','ジャンプ'], swim:['およぐ','スウィム'], sing:['歌う','シング'],
+ draw:['絵をかく','ドロー'], write:['書く','ライト'], study:['べんきょうする','スタディ'], watch:['見る','ウォッチ'],
+ game:['ゲーム','ゲーム'], room:['へや','ルーム'], out:['そとへ','アウト'], back:['もどる','バック'],
+ mom:['おかあさん','マム'], dad:['おとうさん','ダッド'], friend:['ともだち','フレンド'], teacher:['先生','ティーチャー'],
+ dog:['いぬ','ドッグ'], cat:['ねこ','キャット'], homework:['しゅくだい','ホームワーク'], dinner:['ゆうごはん','ディナー'],
+ lunch:['おひるごはん','ランチ'], bath:['おふろ','バス'], teeth:['は','ティース'], brush:['みがく','ブラッシュ'],
+ happy:['うれしい','ハッピー'], tired:['つかれた','タイアド'], cold:['さむい','コールド'], hot:['あつい','ホット'],
+ big:['大きい','ビッグ'], small:['小さい','スモール'], went:['行った','ウェント'], ate:['食べた','エイト'],
+ saw:['見た','ソー'], had:['持っていた','ハッド'], let:['させる','レッ'], us2:['','']
+};
+
+/* ===== 内蔵カギ表現（使いまわせる型） ===== */
+const KEYS = [
+ {re:/\bcan i\b/,          en:'Can I ~?',        ja:'～してもいい？',      when:'ゆるしをもらうとき'},
+ {re:/\bcan you\b/,        en:'Can you ~?',      ja:'～してくれる？',      when:'おねがいするとき'},
+ {re:/\bdo you want to\b/, en:'Do you want to ~?',ja:'～したい？',        when:'あいてをさそうとき'},
+ {re:/\bi want to\b/,      en:'I want to ~',     ja:'～したい',           when:'やりたいことを言う'},
+ {re:/\bi want\b/,         en:'I want ~',        ja:'～がほしい',         when:'ほしい物を言う'},
+ {re:/\bdid you\b/,        en:'Did you ~?',      ja:'～した？',           when:'すんだことをきく'},
+ {re:/\bdo you\b/,         en:'Do you ~?',       ja:'～する？',           when:'いつものことをきく'},
+ {re:/\bare you\b/,        en:'Are you ~?',      ja:'～なの？',           when:'ようすをきく'},
+ {re:/\bhow was\b/,        en:'How was ~?',      ja:'～はどうだった？',    when:'かんそうをきく'},
+ {re:/\blet us\b|\blet's\b/,en:"Let's ~",        ja:'～しよう',           when:'いっしょにやろうとさそう'},
+ {re:/\bi will\b|\bi'll\b/,en:'I will ~',        ja:'～するね',           when:'これからすることを言う'},
+ {re:/\btime to\b|\btime for\b/,en:'It is time to ~',ja:'～する時間だよ',  when:'そろそろ、とうながす'},
+ {re:/\bdo not\b|\bdon't\b/,en:'Do not ~',       ja:'～しないで',         when:'やめてほしいとき'},
+ {re:/\bi am\b|\bi'm\b/,   en:'I am ~',          ja:'ぼくは～だ',         when:'気もちやようすを言う'},
+ {re:/\bit was\b/,         en:'It was ~',        ja:'～だった',           when:'かんそうを言う'},
+ {re:/\bi have\b/,         en:'I have ~',        ja:'～を持っている',      when:'持ち物を言う'},
+ {re:/\bhave a\b/,         en:'Have a ~',        ja:'よい～を',           when:'見おくるあいさつ'},
+ {re:/\bthank you\b/,      en:'Thank you.',      ja:'ありがとう',         when:'お礼を言うとき'},
+ {re:/\bsee you\b/,        en:'See you ~',       ja:'またね',             when:'わかれるとき'},
+ {re:/\bhere you are\b/,   en:'Here you are.',   ja:'はい、どうぞ',        when:'物をわたすとき'}
+];
+
+/* AIが使えないときの単語・表現の解説（内蔵辞書から作る） */
+function localExpl(en){
+  const words = String(en).split(/\s+/).map(raw=>{
+    const k = raw.toLowerCase().replace(/[.,!?"']+$/,'').replace(/^["']+/,'');
+    const d = DICT[k];
+    return {en: raw.replace(/[.,!?"]+$/,''), ja: d?d[0]:'', kana: d?d[1]:''};
+  }).filter(w=>w.en);
+  const low=' '+String(en).toLowerCase()+' ';
+  const keys = KEYS.filter(k=>k.re.test(low)).slice(0,2).map(k=>({en:k.en,ja:k.ja,when:k.when}));
+  return {words, keys, tip:'', local:true};
+}
+
+
+const SR  = window.SpeechRecognition || window.webkitSpeechRecognition;
+const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) ||
+            (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+
+const now0 = new Date();
+const st = {
+  tab:'make', screen:'home', mode:'pack',
+  scene:'', memo:'', diary:'',
+  set:null, idx:0, reps:0, showExpl:false,
+  result:null, heard:'', feedback:null, listening:false,
+  playIdx:0, myRole:'B',
+  rec:{}, cal:{y:now0.getFullYear(), m:now0.getMonth()}, calSel:null,
+  phQ:'', phSort:'new',
+  stars:0, loading:false, err:'',
+  cfg:{ appKey:'', judge:'auto', rate:0.9, voiceA:'', voiceB:'', baseUrl:'', ai:'none', aiKey:'', keyC:'', gModel:'gemini-3-flash', cModel:'claude-haiku-4-5-20251001', server:'/api/ai', aiFb:false },
+  usage:{}, pastePrompt:'', pasteIn:'', shareUrl:'', qr:'', setupDone:false, imported:0
+};
+
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => ymd(new Date());
+
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(LSKEY)||'null');
+    if(d){ st.rec=d.rec||{}; st.stars=d.stars||0; st.usage=d.usage||{}; st.cfg=Object.assign(st.cfg,d.cfg||{}); return; }
+  }catch(e){}
+  try{   /* v2 のだいほん帳を引き継ぐ */
+    const o=JSON.parse(localStorage.getItem(OLDKEY)||'null');
+    if(o){
+      st.stars=o.stars||0; st.cfg=Object.assign(st.cfg,o.cfg||{});
+      (o.book||[]).forEach((b,k)=>{
+        const date=ymd(new Date(b.savedAt||Date.now()));
+        (st.rec[date]=st.rec[date]||[]).push({
+          id:(b.id||Date.now())+k, date, kind:b.kind||'scene', title:b.title||'台本',
+          source:'', lines:b.lines||[], expl:{}, cleared:{}, at:b.savedAt||Date.now()
+        });
+      });
+      save();
+    }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(LSKEY, JSON.stringify({rec:st.rec, stars:st.stars, usage:st.usage, cfg:st.cfg})); }catch(e){}
+}
+
+/* ---------- 採点 ---------- */
+const norm = s => (s||'').toLowerCase().replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){
+  const m=a.length,n=b.length;
+  const d=Array.from({length:m+1},(_,i)=>[i,...new Array(n).fill(0)]);
+  for(let j=0;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function judge(target,heard){
+  const t=norm(target).split(' ').filter(Boolean);
+  const h=norm(heard).split(' ').filter(Boolean);
+  const n=t.length,m=h.length;
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=1;i<=n;i++) for(let j=1;j<=m;j++)
+    dp[i][j]= t[i-1]===h[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j],dp[i][j-1]);
+  const status=new Array(n).fill('miss');
+  let i=n,j=m;
+  while(i>0&&j>0){
+    if(t[i-1]===h[j-1]){ status[i-1]='ok'; i--; j--; }
+    else if(dp[i-1][j]>=dp[i][j-1]) i--; else j--;
+  }
+  t.forEach((w,k)=>{
+    const tol=Math.min(2,Math.max(1,Math.floor(w.length/3)));  /* 語尾ちがいは「おしい」 */
+    if(status[k]!=='ok' && h.some(x=>lev(w,x)<=tol)) status[k]='near';
+  });
+  const score = n ? (status.filter(s=>s==='ok').length + 0.5*status.filter(s=>s==='near').length)/n : 0;
+  return {words:t,status,score,stars: score>=0.9?3 : score>=0.65?2 : score>=0.35?1 : 0};
+}
+
+function localFeedback(j){
+  if(j.stars===3) return {praise:'かんぺき！ よく言えたね。', hint:'そのちょうしで！'};
+  if(j.stars===2) return {praise:'いいね、ほとんど言えてる！', hint:'赤い単語をもう一度きいて、まねしてみよう。'};
+  if(j.stars===1) return {praise:'チャレンジできたのがえらい！', hint:'ゆっくり再生で、1語ずつ区切って言ってみよう。'};
+  return {praise:'声を出せたのがえらい！', hint:'まずは🐢ゆっくりを3回きいてから、もう一度。'};
+}
+
+/* ---------- 音声 ---------- */
+let voices=[], unlocked=false, speakSeq=0;
+
+/* ネタ音声・低品質音声を除外する（Macには Whisper / Bubbles / Zarvox などが入っている） */
+const NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|hysterical|junior|kathy|princess|ralph|fred|grandma|grandpa|rocko|shelley|sandy|bruce|agnes|vicki|victoria|novelty|eloquence/i;
+const GOODNAME=/samantha|alex|ava|allison|siri|aaron|nicky|susan|karen|daniel|tessa|moira|serena|google us english|google uk|microsoft (zira|aria|jenny|guy|david)|natural|enhanced|premium/i;
+
+function voiceScore(v){
+  let s=0;
+  if(/en[-_]?US/i.test(v.lang)) s+=40;
+  else if(/en[-_]?(GB|AU|CA)/i.test(v.lang)) s+=20;
+  if(GOODNAME.test(v.name)) s+=30;
+  if(/enhanced|premium|natural/i.test(v.name)) s+=20;
+  if(v.localService===false) s+=5;
+  if(v.default) s+=3;
+  return s;
+}
+function loadVoices(){
+  const all = window.speechSynthesis ? (speechSynthesis.getVoices()||[]) : [];
+  const en  = all.filter(v=>/^en/i.test(v.lang));
+  const usable = en.filter(v=>!NOVELTY.test(v.name));
+  voices = (usable.length?usable:en).slice().sort((a,b)=>voiceScore(b)-voiceScore(a));
+}
+/* 役ごとの声。設定で選んでいればそれを、なければ上位から割り当てる */
+function voiceFor(role){
+  if(!voices.length) return null;
+  const want = role==='B' ? st.cfg.voiceB : st.cfg.voiceA;
+  if(want){ const f=voices.find(v=>v.name===want); if(f) return f; }
+  if(role==='A') return voices[0];
+  return voices[1]||voices[0];
+}
+if(window.speechSynthesis){
+  loadVoices();
+  speechSynthesis.addEventListener('voiceschanged', ()=>{
+    loadVoices();
+    if(st.tab==='cfg') paint();   /* 声の一覧が届いたら設定画面を描き直す */
+  });
+}
+function unlockAudio(){
+  if(unlocked||!window.speechSynthesis) return;
+  try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); unlocked=true; loadVoices(); }catch(e){}
+}
+function say(text, rate, vi, onEnd){
+  if(!window.speechSynthesis) return;
+  if(!voices.length) loadVoices();
+  const turn=++speakSeq;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const role = vi ? 'B' : 'A';
+  const v = voiceFor(role);
+  u.rate = rate || st.cfg.rate;
+  if(v){ u.voice=v; u.lang=v.lang; } else { u.lang='en-US'; }
+  /* AとBが同じ声のときだけ、ごく控えめに高さを変えて区別する。
+     大きくpitchを動かすと音がこもるので 1.06 まで。 */
+  const other = voiceFor(role==='B'?'A':'B');
+  u.pitch = (vi && v && other && v.name===other.name) ? 1.06 : 1.0;
+  if(onEnd) u.onend=()=>{ if(turn===speakSeq) onEnd(); };
+  setTimeout(()=>speechSynthesis.speak(u), 30);
+}
+function shutUp(){ speakSeq++; if(window.speechSynthesis) speechSynthesis.cancel(); }
+const voiceOf = sp => sp==='A' ? 0 : 1;
+
+/* ---------- AIへの問い合わせ ----------
+   ai:'none'   … AIを使わない（内蔵パックのみ・完全무料）
+   ai:'gemini' … Google Gemini の無料枠を、この端末のキーで直接よぶ
+   ai:'server' … 自分で置いたプロキシ（/api/ai）をよぶ            */
+const GMODELS = ['gemini-3-flash','gemini-2.5-flash','gemini-3.1-flash-lite','gemini-flash-latest'];
+
+function aiReady(){
+  if(st.cfg.ai==='gemini') return !!st.cfg.aiKey;
+  if(st.cfg.ai==='claude') return !!st.cfg.keyC;
+  if(st.cfg.ai==='paste')  return true;      /* Pro契約のチャット画面にはりつけて使う */
+  return st.cfg.ai==='server';
+}
+
+function usesQuota(){ return st.cfg.ai==='gemini'||st.cfg.ai==='claude'||st.cfg.ai==='server'; }
+
+async function askClaude(prompt){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'content-type':'application/json','x-api-key':st.cfg.keyC,
+             'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:st.cfg.cModel||'claude-haiku-4-5-20251001',
+      max_tokens:4000, messages:[{role:'user',content:prompt}]})});
+  if(r.status===429) throw new Error('429');
+  if(r.status===401||r.status===403) throw new Error('key');
+  if(!r.ok) throw new Error('claude '+r.status);
+  const d=await r.json();
+  const t=(d.content||[]).map(c=>c.type==='text'?c.text:'').join('');
+  if(!t) throw new Error('empty');
+  return t;
+}
+
+async function askGemini(prompt){
+  const tries=[st.cfg.gModel].concat(GMODELS).filter((v,i,a)=>v&&a.indexOf(v)===i);
+  let last=null;
+  for(const m of tries){
+    let r;
+    try{
+      r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(st.cfg.aiKey),{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
+          generationConfig:{temperature:0.9,maxOutputTokens:8192,responseMimeType:'application/json'}})});
+    }catch(e){ last=new Error('network'); continue; }
+    if(r.status===429){ throw new Error('429'); }
+    if(r.status===400||r.status===403){ throw new Error('key'); }
+    if(!r.ok){ last=new Error('gemini '+r.status); continue; }   /* 404などはつぎのモデルへ */
+    const d=await r.json();
+    const parts=(((d.candidates||[])[0]||{}).content||{}).parts||[];
+    const text=parts.map(p=>p.text||'').join('');
+    if(!text){ last=new Error('empty'); continue; }
+    if(m!==st.cfg.gModel){ st.cfg.gModel=m; save(); }
+    return text;
+  }
+  throw last||new Error('gemini');
+}
+
+async function askServer(prompt){
+  const r=await fetch(st.cfg.server||'/api/ai',{method:'POST',
+    headers:{'Content-Type':'application/json','x-app-key':st.cfg.appKey||''},
+    body:JSON.stringify({prompt})});
+  if(r.status===429) throw new Error('429');
+  if(r.status===401) throw new Error('401');
+  if(!r.ok) throw new Error('api '+r.status);
+  const d=await r.json();
+  return d.text||'';
+}
+
+function countUse(){
+  const d=today();
+  st.usage=st.usage||{};
+  st.usage[d]=(st.usage[d]||0)+1;
+  Object.keys(st.usage).forEach(k=>{ if(k<d) delete st.usage[k]; });  /* 当日ぶんだけ残す */
+  save();
+}
+async function ask(prompt){
+  countUse();
+  if(st.cfg.ai==='gemini') return askGemini(prompt);
+  if(st.cfg.ai==='claude') return askClaude(prompt);
+  if(st.cfg.ai==='server') return askServer(prompt);
+  throw new Error('noai');
+}
+function parseJSON(text){
+  const c=text.replace(/```json|```/g,'').trim();
+  const s=c.indexOf('{'), e=c.lastIndexOf('}');
+  return JSON.parse(s>=0?c.slice(s,e+1):c);
+}
+
+const P_SCENE = (scene,memo)=>`9歳の日本人の子ども（英語学習ゼロ）と保護者が、家で声に出して練習するための英会話台本を作ってください。
+
+場面:「${scene}」${memo?'\n★子どもが今日じっさいに言いたいこと:「'+memo+'」\n　この内容を会話の中心にすえ、必ず子ども(B)のセリフとして入れること。':''}
+
+条件:
+- A（あいて＝おとな）から始めてA/B交互に、ちょうど8行（4往復）。
+- 実際の日本の家庭で本当に起きる、自然でありふれたやりとりにする。教科書的な不自然さは避ける。
+- 1行は6語以内。CEFR A1の語彙のみ。前の行に必ず応答すること。
+- kanaは実際の音に近いカタカナ（例: want to→ワナ、water→ウォーラー、get up→ゲラップ）。
+- 各行に、子ども向けの解説もつけること：
+  words = 単語ごとの意味（jaは9歳がわかる短い言葉、kanaは実音カタカナ）
+  keys  = その行で「かたまりのまま覚えて他でも使い回せる型」を0〜2個
+          （例: Can I ~? / I want to ~ / Did you ~? / Let's ~）。jaは型の意味、whenは使う場面20字以内
+  tip   = その行の一言解説30字以内（不要なら空文字）
+
+出力はJSONのみ。前置き・マークダウン記法は書かない。
+{"title":"短い題名(日本語8字以内)","lines":[{"sp":"A","jp":"日本語","en":"English","kana":"カタカナ","words":[{"en":"","ja":"","kana":""}],"keys":[{"en":"","ja":"","when":""}],"tip":""}]}`;
+
+const P_DIARY = text=>`9歳の日本人の子ども（英語学習ゼロ）が書いた日本語の日記を、本人が声に出して言えるやさしい英語に直してください。
+
+日記:「${text}」
+
+条件:
+- 意味のまとまりで区切り、最大8文にする。長い文は2文に割ってよい。
+- 1文6語以内。CEFR A1の語彙のみ。過去のことは過去形で。
+- 元の内容を勝手に足したり減らしたりしない。子どもが書いた言葉を尊重する。
+- kanaは実際の音に近いカタカナ。
+- 各文に、子ども向けの解説もつけること：
+  words = 単語ごとの意味（jaは9歳がわかる短い言葉、kanaは実音カタカナ）
+  keys  = その文で「かたまりのまま覚えて他でも使い回せる型」を0〜2個。jaは型の意味、whenは使う場面20字以内
+  tip   = その文の一言解説30字以内（不要なら空文字）
+
+出力はJSONのみ。前置き・マークダウン記法は書かない。
+{"title":"日記の題名(日本語8字以内)","lines":[{"sp":"B","jp":"日本語1文","en":"English","kana":"カタカナ","words":[{"en":"","ja":"","kana":""}],"keys":[{"en":"","ja":"","when":""}],"tip":""}]}`;
+
+const P_EXPL = (en,jp)=>`9歳の日本人の子ども（英語学習ゼロ）に、英文の意味を説明してください。
+
+英文:"${en}" / 日本語:「${jp}」
+
+条件:
+- words: 単語ごとの意味。jaは9歳がわかる短い言葉、kanaは実音に近いカタカナ。
+- keys: この文の中で「かたまりのまま覚えて、ほかの場面でも使いまわせる表現」を1〜2個。
+  例: Did you ~? / I want to ~ / Can I ~? / How about ~? / I'm going to ~
+  ja はその型の意味、when は使う場面を20字以内で。
+- tip: この文ぜんたいの一言解説を30字以内で。
+
+出力はJSONのみ。前置き・マークダウン記法は書かない。
+{"words":[{"en":"","ja":"","kana":""}],"keys":[{"en":"","ja":"","when":""}],"tip":""}`;
+
+const P_FB = (t,h,s)=>`9歳の日本人の子どもが英語を声に出して練習しました。
+お手本:"${t}" / 認識結果:"${h}" / 一致度:${Math.round(s*100)}%
+やる気が出る短いコメントを日本語で。1行目は必ずほめる。2行目は直す音を1つだけカタカナで具体的に（完璧なら「そのちょうしで！」）。
+出力はJSONのみ。{"praise":"","hint":""}`;
+
+function judgeMode(){
+  if(st.cfg.judge!=='auto') return st.cfg.judge;
+  if(!SR) return 'dict';
+  return IOS ? 'dict' : 'mic';
+}
+
+/* ---------- 記録 ---------- */
+function addEntry(e){ (st.rec[e.date]=st.rec[e.date]||[]).unshift(e); save(); }
+function findEntry(id){
+  for(const d in st.rec){ const f=st.rec[d].find(e=>String(e.id)===String(id)); if(f) return f; }
+  return null;
+}
+function entryStars(e){ return Object.values(e.cleared||{}).reduce((a,b)=>a+b,0); }
+function dayStars(d){ return (st.rec[d]||[]).reduce((a,e)=>a+entryStars(e),0); }
+function allPhrases(){
+  const map=new Map();
+  Object.keys(st.rec).forEach(d=>{
+    st.rec[d].forEach(e=>{
+      (e.lines||[]).forEach((l,i)=>{
+        const k=(l.en||'').toLowerCase().trim(); if(!k) return;
+        const s=(e.cleared||{})[i]||0;
+        const cur=map.get(k)||{en:l.en,kana:l.kana,jp:l.jp,count:0,last:d,entryId:e.id,best:0};
+        cur.count++; cur.best=Math.max(cur.best,s);
+        if(d>=cur.last){ cur.last=d; cur.entryId=e.id; cur.jp=l.jp; cur.kana=l.kana; }
+        map.set(k,cur);
+      });
+    });
+  });
+  return Array.from(map.values());
+}
+
+/* ===== 最小QRエンコーダ（バイトモード / 誤り訂正L / バージョン1〜20） ===== */
+/* 誤り訂正ブロック表：[ブロック数, 総コードワード, データコードワード] */
+const QR_RS = [
+ [[1,26,19]],[[1,44,34]],[[1,70,55]],[[1,100,80]],[[1,134,108]],[[2,86,68]],[[2,98,78]],
+ [[2,121,97]],[[2,146,116]],[[2,86,68],[2,87,69]],[[4,101,81]],[[2,116,92],[2,117,93]],
+ [[4,133,107]],[[3,145,115],[1,146,116]],[[5,109,87],[1,110,88]],[[5,122,98],[1,123,99]],
+ [[1,135,107],[5,136,108]],[[5,150,120],[1,151,121]],[[3,141,113],[4,142,114]],[[3,135,107],[5,136,108]]
+];
+const QR_ALIGN = [[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],
+ [6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],
+ [6,30,58,86],[6,34,62,90]];
+
+/* GF(256) */
+const EXP=new Array(256), LOG=new Array(256);
+(function(){ let x=1; for(let i=0;i<255;i++){ EXP[i]=x; LOG[x]=i; x<<=1; if(x&0x100) x^=0x11d; } EXP[255]=EXP[0]; })();
+const gmul=(a,b)=> (a===0||b===0)?0:EXP[(LOG[a]+LOG[b])%255];
+
+function rsGen(n){
+  let p=[1];
+  for(let i=0;i<n;i++){
+    const q=[...p,0];
+    for(let j=0;j<p.length;j++) q[j+1]^=gmul(p[j],EXP[i]);
+    p=q;
+  }
+  return p;
+}
+function rsEncode(data,n){
+  const g=rsGen(n), res=new Array(n).fill(0);
+  for(const d of data){
+    const f=d^res[0];
+    res.shift(); res.push(0);
+    if(f!==0) for(let i=0;i<n;i++) res[i]^=gmul(g[i+1],f);
+  }
+  return res;
+}
+
+function bchFormat(f){
+  let d=f<<10;
+  for(let i=14;i>=10;i--) if(d>>>i & 1) d^=0x537<<(i-10);
+  return ((f<<10)|d)^0x5412;
+}
+function bchVersion(v){
+  let d=v<<12;
+  for(let i=17;i>=12;i--) if(d>>>i & 1) d^=0x1f25<<(i-12);
+  return (v<<12)|d;
+}
+
+function qrEncode(text, ecLevelBits){
+  const bytes=[];
+  for(const ch of unescape(encodeURIComponent(text))) bytes.push(ch.charCodeAt(0));
+
+  /* バージョン決定 */
+  let ver=0, blocks=null, totalData=0;
+  for(let v=1;v<=20;v++){
+    const bl=QR_RS[v-1];
+    let dc=0; bl.forEach(b=>dc+=b[0]*b[2]);
+    const lenBits = v<10?8:16;
+    if(bytes.length*8 + 4 + lenBits <= dc*8){ ver=v; blocks=bl; totalData=dc; break; }
+  }
+  if(!ver) throw new Error('too long');
+
+  /* ビット列 */
+  const bits=[];
+  const put=(val,len)=>{ for(let i=len-1;i>=0;i--) bits.push((val>>>i)&1); };
+  put(4,4);
+  put(bytes.length, ver<10?8:16);
+  bytes.forEach(b=>put(b,8));
+  const cap=totalData*8;
+  for(let i=0;i<4 && bits.length<cap;i++) bits.push(0);
+  while(bits.length%8) bits.push(0);
+  const words=[];
+  for(let i=0;i<bits.length;i+=8){ let v=0; for(let j=0;j<8;j++) v=(v<<1)|bits[i+j]; words.push(v); }
+  const PAD=[0xEC,0x11]; let pi=0;
+  while(words.length<totalData) words.push(PAD[pi++%2]);
+
+  /* ブロック分割＋RS */
+  const dBlocks=[], eBlocks=[];
+  let off=0;
+  blocks.forEach(([cnt,tot,dat])=>{
+    for(let i=0;i<cnt;i++){
+      const chunk=words.slice(off,off+dat); off+=dat;
+      dBlocks.push(chunk);
+      eBlocks.push(rsEncode(chunk, tot-dat));
+    }
+  });
+  const final=[];
+  const maxD=Math.max(...dBlocks.map(b=>b.length));
+  for(let i=0;i<maxD;i++) dBlocks.forEach(b=>{ if(i<b.length) final.push(b[i]); });
+  const maxE=Math.max(...eBlocks.map(b=>b.length));
+  for(let i=0;i<maxE;i++) eBlocks.forEach(b=>{ if(i<b.length) final.push(b[i]); });
+
+  /* 行列 */
+  const size=ver*4+17;
+  const m=Array.from({length:size},()=>new Array(size).fill(null));
+  const reserve=Array.from({length:size},()=>new Array(size).fill(false));
+  const setF=(r,c,v)=>{ m[r][c]=v; reserve[r][c]=true; };
+
+  const finder=(r,c)=>{
+    for(let i=-1;i<=7;i++) for(let j=-1;j<=7;j++){
+      const rr=r+i, cc=c+j;
+      if(rr<0||cc<0||rr>=size||cc>=size) continue;
+      const on = (i>=0&&i<=6&&(j===0||j===6)) || (j>=0&&j<=6&&(i===0||i===6)) || (i>=2&&i<=4&&j>=2&&j<=4);
+      setF(rr,cc,on?1:0);
+    }
+  };
+  finder(0,0); finder(0,size-7); finder(size-7,0);
+
+  for(let i=8;i<size-8;i++){ setF(6,i,i%2===0?1:0); setF(i,6,i%2===0?1:0); }
+
+  const ap=QR_ALIGN[ver-1];
+  for(const r of ap) for(const c of ap){
+    if((r<=8&&c<=8)||(r<=8&&c>=size-9)||(r>=size-9&&c<=8)) continue;
+    for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++)
+      setF(r+i,c+j,(Math.abs(i)===2||Math.abs(j)===2||(i===0&&j===0))?1:0);
+  }
+
+  setF(size-8,8,1);   /* dark module */
+
+  /* フォーマット情報の領域を予約 */
+  for(let i=0;i<9;i++){ if(m[8][i]===null) reserve[8][i]=true; if(m[i][8]===null) reserve[i][8]=true; }
+  for(let i=0;i<8;i++){ reserve[size-1-i][8]=true; reserve[8][size-1-i]=true; }
+  if(ver>=7){
+    for(let i=0;i<6;i++) for(let j=0;j<3;j++){ reserve[i][size-11+j]=true; reserve[size-11+j][i]=true; }
+  }
+
+  /* データ配置 */
+  let bi=0;
+  const dbits=[];
+  final.forEach(v=>{ for(let i=7;i>=0;i--) dbits.push((v>>i)&1); });
+  let up=true;
+  for(let col=size-1;col>0;col-=2){
+    if(col===6) col--;
+    for(let k=0;k<size;k++){
+      const row = up ? size-1-k : k;
+      for(let s=0;s<2;s++){
+        const c=col-s;
+        if(reserve[row][c]) continue;
+        m[row][c] = bi<dbits.length ? dbits[bi++] : 0;
+      }
+    }
+    up=!up;
+  }
+
+  /* マスク */
+  const maskFn=[
+    (r,c)=>(r+c)%2===0, (r,c)=>r%2===0, (r,c)=>c%3===0, (r,c)=>(r+c)%3===0,
+    (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0, (r,c)=>((r*c)%2)+((r*c)%3)===0,
+    (r,c)=>(((r*c)%2)+((r*c)%3))%2===0, (r,c)=>(((r+c)%2)+((r*c)%3))%2===0
+  ];
+  let best=null, bestScore=Infinity;
+  for(let mk=0;mk<8;mk++){
+    const t=m.map(r=>r.slice());
+    for(let r=0;r<size;r++) for(let c=0;c<size;c++)
+      if(!reserve[r][c] && maskFn[mk](r,c)) t[r][c]^=1;
+    /* フォーマット情報 */
+    const fmt=bchFormat((ecLevelBits<<3)|mk);
+    for(let i=0;i<15;i++){
+      const b=(fmt>>(14-i))&1;   /* 上位ビットから配置する */
+      if(i<6) t[8][i]=b; else if(i<8) t[8][i+1]=b;
+      else if(i===8) t[7][8]=b; else t[14-i][8]=b;
+      if(i<7) t[size-1-i][8]=b; else t[8][size-15+i]=b;
+    }
+    t[size-8][8]=1;
+    if(ver>=7){
+      const vb=bchVersion(ver);
+      for(let i=0;i<18;i++){
+        const b=(vb>>i)&1;
+        t[Math.floor(i/3)][size-11+(i%3)]=b;
+        t[size-11+(i%3)][Math.floor(i/3)]=b;
+      }
+    }
+    const sc=penalty(t,size);
+    if(sc<bestScore){ bestScore=sc; best=t; }
+  }
+  return best;
+}
+
+function penalty(m,size){
+  let p=0;
+  /* 規則1：同色の連続 */
+  for(let i=0;i<size;i++){
+    for(const dir of [0,1]){
+      let run=1;
+      for(let j=1;j<size;j++){
+        const a=dir?m[j-1][i]:m[i][j-1], b=dir?m[j][i]:m[i][j];
+        if(a===b) run++; else { if(run>=5) p+=3+(run-5); run=1; }
+      }
+      if(run>=5) p+=3+(run-5);
+    }
+  }
+  /* 規則2：2x2 の同色 */
+  for(let r=0;r<size-1;r++) for(let c=0;c<size-1;c++){
+    const v=m[r][c];
+    if(v===m[r][c+1]&&v===m[r+1][c]&&v===m[r+1][c+1]) p+=3;
+  }
+  /* 規則3：1:1:3:1:1 パターン */
+  const pat=[1,0,1,1,1,0,1];
+  const chk=(arr,s)=>{ for(let i=0;i<7;i++) if(arr[s+i]!==pat[i]) return false; return true; };
+  for(let i=0;i<size;i++){
+    const row=m[i], col=m.map(r=>r[i]);
+    for(let j=0;j+7<=size;j++){
+      for(const arr of [row,col]){
+        if(chk(arr,j)){
+          const before=arr.slice(Math.max(0,j-4),j), after=arr.slice(j+7,j+11);
+          if((before.length===4&&before.every(x=>x===0))||(after.length===4&&after.every(x=>x===0))) p+=40;
+        }
+      }
+    }
+  }
+  /* 規則4：暗モジュールの偏り */
+  let dark=0; m.forEach(r=>r.forEach(v=>{ if(v) dark++; }));
+  const pct=dark*100/(size*size);
+  p+=Math.floor(Math.abs(pct-50)/5)*10;
+  return p;
+}
+
+function qrSvg(text,px){
+  const m=qrEncode(text,1);           /* 1 = 誤り訂正レベル L */
+  const n=m.length, q=4, tot=n+q*2;
+  const scale=(px||264)/tot;
+  let d='';
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(m[r][c]) d+=`M${c+q} ${r+q}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${tot*scale}" height="${tot*scale}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges">`
+    + `<rect width="${tot}" height="${tot}" fill="#fff"/><path d="${d}" fill="#16323D"/></svg>`;
+}
+
+/* ---------- 描画 ---------- */
+const esc = s => (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app = document.getElementById('app');
+const lines = () => (st.set && st.set.lines) || [];
+const line  = () => lines()[st.idx];
+function paint(){ app.innerHTML = view(); }
+
+function view(){
+  return '<div class="head">'
+    + '<div class="logo">おやこ<em>えいご</em>だいほん</div>'
+    + '<div class="starbox">⭐ '+st.stars+'</div></div>'
+    + '<div class="tabs">'
+    + tabBtn('make','つくる') + tabBtn('cal','こよみ') + tabBtn('ph','ひょうげん') + tabBtn('cfg','設定')
+    + '</div>'
+    + (st.tab==='make'?viewMake():st.tab==='cal'?viewCal():st.tab==='ph'?viewPh():viewCfg());
+}
+function tabBtn(id,label){
+  return '<button class="tab '+(st.tab===id?'on':'')+'" data-act="tab" data-v="'+id+'">'+label+'</button>';
+}
+function viewPaste(){
+  return `<div class="sheet">
+    <div class="lbl">① この文をコピーして、ClaudeかGeminiのアプリに はりつけてください</div>
+    <textarea id="pp" rows="5" readonly style="font-size:13px">${esc(st.pastePrompt)}</textarea>
+    <div class="row">
+      <button class="btn teal" data-act="copy">📋 コピーする</button>
+    </div>
+    <div class="row">
+      <a class="btn ghost" style="text-decoration:none;display:block;text-align:center;line-height:1.2" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeをひらく</a>
+      <a class="btn ghost" style="text-decoration:none;display:block;text-align:center;line-height:1.2" href="https://gemini.google.com/app" target="_blank" rel="noopener">Geminiをひらく</a>
+    </div>
+    <div class="lbl" style="margin-top:20px">② かえってきた答えを、まるごと ここに はりつけて「よみこむ」</div>
+    <textarea id="pi" rows="6" placeholder='{"title":"…","lines":[…]} をそのまま貼る'>${esc(st.pasteIn)}</textarea>
+    <button class="btn" style="margin-top:10px" data-act="loadpaste">よみこむ →</button>
+    ${st.err?`<div class="err">${esc(st.err)}</div>`:''}
+    <div class="row"><button class="btn ghost" data-act="home">← もどる</button></div>
+    <div class="note">
+      Pro契約のチャット画面をそのまま使うので、APIの費用は発生しません。<br>
+      答えの前後に説明文がついていても、{ } の部分だけ自動で拾います。
+    </div>
+  </div>`;
+}
+
+function viewMake(){
+  if(st.screen==='paste')  return viewPaste();
+  if(st.screen==='home')   return viewHome();
+  if(st.screen==='script') return viewScript();
+  if(st.screen==='drill')  return viewDrill();
+  if(st.screen==='play')   return viewPlay();
+  return '';
+}
+
+/* --- ホーム --- */
+function viewHome(){
+  return `<div class="sheet grid">
+    <div class="seg">
+      <button class="${st.mode==='pack'?'on':''}"  data-act="mode" data-v="pack">ないぞう</button>
+      <button class="${st.mode==='scene'?'on':''}" data-act="mode" data-v="scene">かいわ</button>
+      <button class="${st.mode==='diary'?'on':''}" data-act="mode" data-v="diary">にっき</button>
+    </div>
+    ${st.mode==='pack' ? `
+      <div class="lbl">すぐ使える台本（つうしんも お金もかかりません）</div>
+      <div class="chips">
+        ${PACKS.map((p,i)=>`<button class="chip" data-act="pack" data-v="${i}">${esc(p.title)}（${p.lines.length}行）</button>`).join('')}
+      </div>
+      <div class="note">まずはここから。慣れてきたら「かいわ」「にっき」で じぶんの言葉を英語にできます（設定でAIをつなぐと使えます）。</div>
+    ` : st.mode==='scene' ? `
+      <div class="lbl">① きょう じぶんが言いたいことは？（これが会話の中心になるよ）</div>
+      <textarea id="memo" rows="3" placeholder="れい：ねむいから、あと5分ねたい／きょうの給食なにかな">${esc(st.memo)}</textarea>
+      <div class="lbl" style="margin-top:6px">${IOS?'※ 入力欄をタップ → キーボードの 🎤 で日本語を話せます':'※ 思いついた言葉をそのまま書けばOK'}</div>
+      <div class="lbl" style="margin-top:14px">② どの場面のやりとり？</div>
+      <div class="chips">
+        ${SCENES.map(s=>`<button class="chip ${st.scene===s?'on':''}" data-act="scene" data-v="${esc(s)}">${esc(s)}</button>`).join('')}
+      </div>
+      <button class="btn" style="margin-top:16px" data-act="build" ${(!st.scene||st.loading||!aiReady())?'disabled':''}>
+        ${st.loading?'<span class="spin"></span>だいほんをつくってるよ…':'8行の会話をつくる →'}
+      </button>
+      ${aiReady()?'':'<div class="err">この機能はAIをつないだときだけ使えます。設定タブでGeminiの無料キーを入れてください。AIなしでも「ないぞう」の台本で練習できます。</div>'}
+    ` : `
+      <div class="lbl">きょうの日記を日本語で書こう（音声入力OK）</div>
+      <textarea id="diary" rows="6" placeholder="れい：きょうは学校でドッジボールをした。ぼくのチームが勝った。かえりに公園であそんだ。夜はカレーを食べた。おいしかった。">${esc(st.diary)}</textarea>
+      <div class="lbl" style="margin-top:6px">${IOS?'※ 入力欄をタップ → キーボードの 🎤 で話すと、そのまま文字になります':''}</div>
+      <button class="btn" style="margin-top:8px" data-act="build" ${(st.loading||!aiReady())?'disabled':''}>
+        ${st.loading?'<span class="spin"></span>英語になおしてるよ…':'日記を英語にする →'}
+      </button>
+      ${aiReady()?'':'<div class="err">この機能はAIをつないだときだけ使えます。設定タブでGeminiの無料キーを入れてください。AIなしでも「ないぞう」の台本で練習できます。</div>'}
+    `}
+    ${st.err?`<div class="err">${esc(st.err)}</div>`:''}
+    <div class="note">作った台本は自動で「こよみ」に記録され、あとから何度でも見返せます。</div>
+  </div>`;
+}
+
+/* --- 台本ぜんぶ --- */
+function viewScript(){
+  const L=lines();
+  return `<div class="sheet">
+    <div class="lbl">📖 ${esc(st.set.title)}（${L.length}行 ／ ${esc(st.set.date||'')}）　タップで読み上げ</div>
+    ${st.set.source?`<div class="tip">${st.set.kind==='pack'?'📦':'✏️ もとになった じぶんの言葉：'}${esc(st.set.source)}</div>`:''}
+    ${L.map((l,i)=>bubble(l,i,(st.set.cleared||{})[i]?'done':'')).join('')}
+    <div class="row">
+      <button class="btn teal" data-act="readall">▶ 通しで聞く</button>
+      <button class="btn ghost" data-act="stop">■ とめる</button>
+    </div>
+    <button class="btn" style="margin-top:10px" data-act="godrill">1行ずつ練習する →</button>
+    <div class="row">
+      <button class="btn ghost" data-act="goplay">🎭 通しでやる</button>
+      <button class="btn ghost" data-act="home">← 新しくつくる</button>
+    </div>
+  </div>`;
+}
+function bubble(l,i,extra){
+  const me=l.sp===st.myRole;
+  return `<div class="bub ${me?'me':''}">
+    <div class="who">${me?'じぶん':'あいて'}</div>
+    <div class="balloon ${extra||''}" data-act="say" data-text="${esc(l.en)}" data-vi="${voiceOf(l.sp)}">
+      <div class="en">${esc(l.en)}</div>
+      <div class="kn">${esc(l.kana)}</div>
+      <div class="jp">${esc(l.jp)}</div>
+    </div>
+  </div>`;
+}
+function modelCard(l,small){
+  return `<div class="model ${small?'sm':''}" data-act="say" data-text="${esc(l.en)}" data-vi="${voiceOf(l.sp)}">
+    <div class="en">${esc(l.en)}</div>
+    <div class="kn">${esc(l.kana)}</div>
+    <div class="jp">${esc(l.jp)}</div>
+  </div>`;
+}
+
+/* --- 1行ドリル --- */
+function viewDrill(){
+  const l=line(); if(!l) return '';
+  const L=lines(), ex=(st.set.expl||{})[l.en], mode=judgeMode();
+  return `<div class="sheet">
+    <div class="prog">${L.map((_,i)=>`<div class="pg ${i===st.idx?'cur':(st.set.cleared||{})[i]?'on':''}"></div>`).join('')}</div>
+    <div class="lbl">${st.idx+1} / ${L.length}　${l.sp===st.myRole?'じぶんのセリフ':'あいてのセリフ'}</div>
+
+    ${modelCard(l)}
+
+    <div class="row">
+      <button class="btn teal" data-act="say" data-text="${esc(l.en)}" data-vi="${voiceOf(l.sp)}">▶ ふつう</button>
+      <button class="btn teal" data-act="say" data-text="${esc(l.en)}" data-rate="0.55" data-vi="${voiceOf(l.sp)}">🐢 ゆっくり</button>
+    </div>
+    <div class="row"><button class="btn ghost" data-act="expl">${st.showExpl?'📕 意味をとじる':'📖 これはこういう意味だよ'}</button></div>
+
+    ${st.showExpl ? (ex ? `
+      <div class="sentence">${(ex.words||[]).map(w=>
+        `<button class="tile" data-act="say" data-text="${esc(w.en)}" data-rate="0.6" data-vi="${voiceOf(l.sp)}">
+          <span class="ruby">${esc(w.kana)}</span><span class="en">${esc(w.en)}</span><span class="mean">${esc(w.ja)}</span>
+        </button>`).join('')}</div>
+      <div class="lbl" style="text-align:center;margin-top:4px">↑ 単語をタップすると、その単語だけ読むよ</div>
+      ${(ex.keys||[]).map(k=>`<div class="key" data-act="say" data-text="${esc(String(k.en||'').replace(/~/g,''))}" data-rate="0.7">
+          <div class="ke">${esc(k.en)}</div>
+          <div class="kj">= ${esc(k.ja)}</div>
+          <div class="kw">🗣 ${esc(k.when)}</div>
+        </div>`).join('')}
+      ${ex.tip?`<div class="tip">💡 ${esc(ex.tip)}</div>`:''}
+    ` : `<div class="lbl" style="text-align:center">意味をしらべているよ…</div>`) : ''}
+
+    <div class="dots">${[0,1,2].map(i=>`<div class="dot ${st.reps>i?'fill':''}"></div>`).join('')}</div>
+    <div class="lbl" style="text-align:center">上のカードを見ながら3回まねしよう</div>
+    <button class="btn ghost" data-act="rep">まねして言えた！ +1</button>
+
+    ${st.reps>=3 ? `<div style="margin-top:16px">
+      <div class="lbl">🎤 じぶんで言ってみよう（お手本は下にもあるよ）</div>
+      ${mode==='mic'
+        ? `<button class="mic ${st.listening?'live':''}" data-act="mic" data-text="${esc(l.en)}">${st.listening?'🎙 聞いています…':'🎤 おして、英語で言ってみる'}</button>`
+        : `<div class="dictbox">
+             <div class="lbl">入力欄をタップ → 英語キーボードに切りかえ → 🎤 で話す</div>
+             <input type="text" id="dict" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ここに英語が入るよ">
+             <button class="btn" style="margin-top:10px" data-act="dict" data-text="${esc(l.en)}">はんていする</button>
+           </div>`}
+      ${modelCard(l,true)}
+    </div>`:''}
+
+    ${st.result?resultBlock():''}
+
+    <div class="row">
+      <button class="btn ghost" data-act="prev" ${st.idx===0?'disabled':''}>← まえ</button>
+      <button class="btn" data-act="next">${st.idx+1>=L.length?'通しでやる →':'つぎ →'}</button>
+    </div>
+    <div class="row"><button class="btn ghost" data-act="script">📖 台本ぜんぶ見る</button></div>
+    <div class="note">練習ずみ ${Object.keys(st.set.cleared||{}).length} / ${L.length} 行</div>
+  </div>`;
+}
+function resultBlock(){
+  const r=st.result;
+  const label=r.stars===3?'かんぺき':r.stars===2?'よくできた':r.stars===1?'おしい':'もう1かい';
+  return `
+    <div class="lbl" style="margin-top:14px">聞こえたのは「${esc(st.heard)}」</div>
+    <div class="judge">${r.words.map((w,i)=>`<span class="jw ${r.status[i]}">${esc(w)}</span>`).join('')}</div>
+    <div class="stamp"><div class="s1">${'⭐'.repeat(Math.max(1,r.stars))}</div><div class="s2">${label}</div></div>
+    ${st.feedback?`<div class="fb"><div class="p">${esc(st.feedback.praise)}</div><div class="h">${esc(st.feedback.hint)}</div></div>`:''}`;
+}
+
+/* --- 通し --- */
+function viewPlay(){
+  const L=lines(), cur=L[st.playIdx], mode=judgeMode();
+  const mine=cur&&cur.sp===st.myRole, done=st.playIdx>=L.length;
+  return `<div class="sheet">
+    <div class="lbl">🎭 通しでやってみよう（${st.set.kind==='diary'?'ぜんぶ じぶんで読む':'じぶんの番になったら話す'}）</div>
+    ${st.set.kind!=='diary'?`<div class="seg">
+      <button class="${st.myRole==='B'?'on':''}" data-act="role" data-v="B">Bやく（子ども）</button>
+      <button class="${st.myRole==='A'?'on':''}" data-act="role" data-v="A">Aやく（おとな）</button>
+    </div>`:''}
+    ${L.map((l,i)=>bubble(l,i,i===st.playIdx?'now':((st.set.cleared||{})[i]?'done':''))).join('')}
+
+    ${done ? `<div class="stamp"><div class="s1">🎉</div><div class="s2">おしまい</div></div>
+       <button class="btn" data-act="replay">もう一回 通す</button>`
+     : mine ? modelCard(cur,true) + (mode==='mic'
+         ? `<button class="mic ${st.listening?'live':''}" data-act="playmic">${st.listening?'🎙 聞いています…':'🎤 じぶんの番！ おして話す'}</button>
+            <div class="row"><button class="btn ghost" data-act="skip">とばす →</button></div>`
+         : `<div class="dictbox">
+              <div class="lbl">🎤 じぶんの番！ 入力欄をタップ → キーボードの 🎤 で英語を話す</div>
+              <input type="text" id="pdict" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ここに英語が入るよ">
+              <div class="row">
+                <button class="btn" data-act="playdict">はんてい →</button>
+                <button class="btn ghost" data-act="skip">とばす</button>
+              </div>
+            </div>`)
+     : `<button class="btn teal" data-act="playhear">▶ あいての番を聞く</button>`}
+
+    <div class="row">
+      <button class="btn ghost" data-act="script">📖 台本</button>
+      <button class="btn ghost" data-act="home">🏠 新しくつくる</button>
+    </div>
+  </div>`;
+}
+
+/* --- こよみ --- */
+function viewCal(){
+  const y=st.cal.y, m=st.cal.m;
+  const lead=new Date(y,m,1).getDay(), lastDay=new Date(y,m+1,0).getDate();
+  const cells=[];
+  for(let i=0;i<lead;i++) cells.push('<div class="cd blank"></div>');
+  for(let d=1;d<=lastDay;d++){
+    const key=y+'-'+pad(m+1)+'-'+pad(d);
+    const has=(st.rec[key]||[]).length, s=dayStars(key);
+    cells.push('<button class="cd '+(has?'has':'')+' '+(key===today()?'today':'')+' '+(key===st.calSel?'sel':'')+'" data-act="day" data-v="'+key+'">'
+      + d + (has?'<span class="mk">'+(s?'⭐'+s:'●')+'</span>':'') + '</button>');
+  }
+  const sel=st.calSel, list=sel?(st.rec[sel]||[]):[];
+  const days=Object.keys(st.rec).length;
+  const total=Object.keys(st.rec).reduce((a,d)=>a+st.rec[d].length,0);
+  return `<div class="sheet">
+    <div class="calhead">
+      <button class="mini" data-act="mon" data-v="-1">◀</button>
+      <div class="m">${y}年 ${m+1}月</div>
+      <button class="mini" data-act="mon" data-v="1">▶</button>
+    </div>
+    <div class="cal">
+      ${WD.map((w,i)=>`<div class="cw ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('')}
+      ${cells.join('')}
+    </div>
+    ${sel?`<div class="daybox">
+      <div class="lbl">${esc(sel)}（${WD[new Date(sel.replace(/-/g,'/')).getDay()]}）の記録</div>
+      ${list.length?list.map(e=>`<div class="rec">
+          <div style="flex:1;min-width:0">
+            <div class="t">${e.kind==='diary'?'📔':e.kind==='pack'?'📦':'💬'} ${esc(e.title)}</div>
+            <div class="s">${e.lines.length}行 ／ 練習ずみ ${Object.keys(e.cleared||{}).length}行 ／ ⭐${entryStars(e)}</div>
+          </div>
+          <button class="mini" data-act="openrec" data-v="${e.id}">ひらく</button>
+          <button class="mini" data-act="delrec" data-v="${e.id}">✕</button>
+        </div>`).join('')
+        : '<div class="empty">この日はまだ記録がありません。</div>'}
+    </div>`:`<div class="note">日づけをタップすると、その日の台本と練習の記録が出ます。記録のある日は枠が緑になります。<br>これまで ${days}日ぶん・${total}本の台本。</div>`}
+  </div>`;
+}
+
+/* --- ひょうげん帳 --- */
+function viewPh(){
+  const all=allPhrases();
+  let ps=all.slice();
+  const q=st.phQ.trim();
+  if(q){
+    const lq=q.toLowerCase();
+    ps=ps.filter(p=>(p.en||'').toLowerCase().indexOf(lq)>=0 || (p.jp||'').indexOf(q)>=0);
+  }
+  if(st.phSort==='new')   ps.sort((a,b)=> a.last<b.last?1:a.last>b.last?-1:0);
+  if(st.phSort==='often') ps.sort((a,b)=> b.count-a.count);
+  if(st.phSort==='weak')  ps.sort((a,b)=> a.best-b.best || b.count-a.count);
+  return `<div class="sheet">
+    <div class="lbl">いままで使った英語表現（${all.length}）</div>
+    <input type="text" id="phq" value="${esc(st.phQ)}" placeholder="さがす（英語でも日本語でも）">
+    <div class="row"><button class="btn ghost" data-act="phq">🔍 さがす</button></div>
+    <div class="seg" style="margin-top:12px">
+      <button class="${st.phSort==='new'?'on':''}"   data-act="phsort" data-v="new">新しい順</button>
+      <button class="${st.phSort==='often'?'on':''}" data-act="phsort" data-v="often">よく出た順</button>
+      <button class="${st.phSort==='weak'?'on':''}"  data-act="phsort" data-v="weak">にがて順</button>
+    </div>
+    ${ps.length?ps.slice(0,300).map(p=>`<div class="ph">
+      <div class="body">
+        <div class="en">${esc(p.en)}</div>
+        <div class="kn">${esc(p.kana)}</div>
+        <div class="jp">${esc(p.jp)}</div>
+        <div class="meta">
+          <span class="badge">${p.best?'⭐'+p.best:'みれんしゅう'}</span>
+          <span class="badge">${p.count}回</span>${esc(p.last)}
+        </div>
+      </div>
+      <button class="mini" data-act="say" data-text="${esc(p.en)}">🔊</button>
+      <button class="mini" data-act="openrec" data-v="${p.entryId}">台本</button>
+    </div>`).join('')
+    : `<div class="empty">${q?'見つかりませんでした。':'まだありません。台本をつくると、ここに表現がたまっていきます。'}</div>`}
+  </div>`;
+}
+
+/* --- 設定 --- */
+function viewCfg(){
+  const st8 = st.cfg.ai==='none' ? 'AIなし（ないぞうの台本だけ）'
+            : st.cfg.ai==='gemini' ? (st.cfg.aiKey?('Gemini APIの無料枠（'+esc(st.cfg.gModel)+'）'):'キーがまだ入っていません')
+            : st.cfg.ai==='claude' ? (st.cfg.keyC?('Claude API（'+esc(st.cfg.cModel)+'）'):'キーがまだ入っていません')
+            : st.cfg.ai==='paste'  ? 'はりつけ（Pro契約のチャットを使う）'
+            : '自分のサーバー（'+esc(st.cfg.server)+'）';
+  return `<div class="sheet">
+    <div class="lbl">AIのつなぎ方　いま：${st8}</div>
+    <div class="seg">
+      <button class="${st.cfg.ai==='gemini'?'on':''}" data-act="ai" data-v="gemini">Gemini API<br>（無料枠）</button>
+      <button class="${st.cfg.ai==='claude'?'on':''}" data-act="ai" data-v="claude">Claude API<br>（少額）</button>
+      <button class="${st.cfg.ai==='paste'?'on':''}"  data-act="ai" data-v="paste">はりつけ<br>（Pro契約）</button>
+    </div>
+    <div class="seg">
+      <button class="${st.cfg.ai==='none'?'on':''}"   data-act="ai" data-v="none">つかわない</button>
+      <button class="${st.cfg.ai==='server'?'on':''}" data-act="ai" data-v="server">自分のサーバー</button>
+    </div>
+    <div class="note" style="margin-top:0">
+      操作性は Gemini／Claude API（アプリ内で完結・1タップ）＞ はりつけ（コピペ2回）。<br>
+      <b>Claude Pro・Google AI Pro などの月額プランは、APIの枠には使えません</b>（チャット用とAPI用で別会計）。
+      Pro契約を活かしたいときは「はりつけ」を選んでください。
+    </div>
+    ${st.cfg.ai==='gemini'?`
+      <div class="lbl">Google AI Studio でとった APIキー（この端末だけに保存されます）</div>
+      <input type="text" id="aikey" value="${esc(st.cfg.aiKey)}" placeholder="AIza... ではじまる文字列">
+      <div class="row"><button class="btn ghost" data-act="saveai">キーを保存する</button></div>
+      <div class="note" style="margin-top:8px">
+        aistudio.google.com → Get API key で無料で発行できます。カード登録は不要です。<br>
+        無料枠には1日の回数上限があります（Flash系モデル）。親子で1日数回なら まず超えません。<br>
+        無料枠に送った文はGoogleの改善に使われる可能性があります。名前や住所など個人情報は入れないでください。
+      </div>
+    `:''}
+    ${st.cfg.ai==='claude'?`
+      <div class="lbl">Claude Console（console.anthropic.com）で発行したAPIキー</div>
+      <input type="text" id="ckey" value="${esc(st.cfg.keyC)}" placeholder="sk-ant-... ではじまる文字列">
+      <div class="row"><button class="btn ghost" data-act="savec">キーを保存する</button></div>
+      <div class="lbl" style="margin-top:14px">モデル</div>
+      <div class="seg">
+        <button class="${st.cfg.cModel.indexOf('haiku')>=0?'on':''}" data-act="cmodel" data-v="claude-haiku-4-5-20251001">Haiku（安い）</button>
+        <button class="${st.cfg.cModel.indexOf('sonnet')>=0?'on':''}" data-act="cmodel" data-v="claude-sonnet-5">Sonnet（賢い）</button>
+      </div>
+      <div class="note" style="margin-top:8px">
+        Claude Pro の月額とは別に、Consoleで前払いクレジットを買う必要があります（$5から）。<br>
+        台本1本ぶんの目安：Haikuで約2円、Sonnetで約4円。1日1本なら月60〜120円ほどです。
+      </div>
+    `:''}
+    ${st.cfg.ai==='paste'?`
+      <div class="note" style="margin-top:8px">
+        台本を作るとき、AIへの指示文が画面に出ます。コピーして Claude か Gemini のアプリに貼り、
+        返ってきた答えをアプリに貼り戻す方式です。<br>
+        <b>APIの費用は0円</b>。すでに払っているPro契約の枠だけで動きます。かわりにコピペが2回ぶん増えます。
+      </div>
+    `:''}
+    ${st.cfg.ai==='server'?`
+      <div class="lbl">プロキシのアドレス</div>
+      <input type="text" id="srv" value="${esc(st.cfg.server)}" placeholder="/api/ai">
+      <div class="lbl" style="margin-top:12px">合いことば（サーバー側で設定した場合のみ）</div>
+      <input type="text" id="appkey" value="${esc(st.cfg.appKey)}" placeholder="未設定なら空のままでOK">
+      <div class="row"><button class="btn ghost" data-act="savesrv">保存する</button></div>
+    `:''}
+    ${usesQuota()?`
+      <div class="tip" style="margin-top:14px">
+        📊 きょうのAI利用：<b>${(st.usage||{})[today()]||0} 回</b>（台本1本につき1回）<br>
+        単語の意味・カギ表現・判定コメントは通信ゼロで動くので、無料枠はまず減りません。
+      </div>
+      <div class="lbl" style="margin-top:16px">判定コメントをAIに書かせる（1回ぶん追加で使います）</div>
+      <div class="seg">
+        <button class="${!st.cfg.aiFb?'on':''}" data-act="aifb" data-v="0">つかわない（推奨）</button>
+        <button class="${st.cfg.aiFb?'on':''}"  data-act="aifb" data-v="1">つかう</button>
+      </div>
+    `:''}
+    <div class="lbl" style="margin-top:22px">はんてい方法</div>
+    <div class="seg">
+      <button class="${st.cfg.judge==='auto'?'on':''}" data-act="jmode" data-v="auto">おまかせ</button>
+      <button class="${st.cfg.judge==='dict'?'on':''}" data-act="jmode" data-v="dict">キーボード音声</button>
+      <button class="${st.cfg.judge==='mic'?'on':''}"  data-act="jmode" data-v="mic">マイク直接</button>
+    </div>
+    <div class="note" style="margin-top:0">
+      いまの端末：${IOS?'iPhone / iPad':'PC / Android'}　認識API：${SR?'あり':'なし'}　→ 実際に使うのは「${judgeMode()==='mic'?'マイク直接':'キーボード音声入力'}」
+    </div>
+    <div class="lbl" style="margin-top:22px">声をえらぶ</div>
+    ${voices.length?`
+      <div class="lbl" style="margin-bottom:4px">あいて（おとな役）</div>
+      <select id="vA" class="vsel">
+        ${voices.map(v=>`<option value="${esc(v.name)}" ${st.cfg.voiceA===v.name?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}
+      </select>
+      <div class="row" style="margin-top:6px">
+        <button class="btn ghost" data-act="testv" data-v="A">▶ あいての声をためす</button>
+      </div>
+      <div class="lbl" style="margin:12px 0 4px">じぶん（子ども役）</div>
+      <select id="vB" class="vsel">
+        ${voices.map(v=>`<option value="${esc(v.name)}" ${st.cfg.voiceB===v.name?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}
+      </select>
+      <div class="row" style="margin-top:6px">
+        <button class="btn ghost" data-act="testv" data-v="B">▶ じぶんの声をためす</button>
+      </div>
+      <div class="note" style="margin-top:8px">
+        声がこもる・変に聞こえるときは、ここで別の声を選んでください。<br>
+        iPhoneは 設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で
+        「Samantha（高品質）」などを追加すると、ぐっと自然になります。
+      </div>
+    `:`<div class="note" style="margin-top:0">英語の声がまだ読みこまれていません。いちど「▶ 声のテスト」を押してみてください。</div>`}
+
+    <div class="lbl" style="margin-top:18px">読み上げの速さ</div>
+    <div class="seg">
+      ${[['0.55','とてもゆっくり'],['0.75','ゆっくり'],['0.9','ふつう']].map(a=>
+        `<button class="${String(st.cfg.rate)===a[0]?'on':''}" data-act="rate" data-v="${a[0]}">${a[1]}</button>`).join('')}
+    </div>
+    <div class="row"><button class="btn teal" data-act="say" data-text="Good morning. Did you sleep well?" data-vi="0">▶ 声のテスト</button></div>
+    ${st.setupDone?`<div class="fb"><div class="p">✓ 設定を受けとりました</div><div class="h">AIのキーが入りました。このままホーム画面に追加して使えます。</div></div>`:''}
+
+    <div class="lbl" style="margin-top:22px">べつの端末で使う</div>
+    ${!pageUrlOk()&&!(st.cfg.baseUrl||'').trim()?`
+      <div class="err" style="margin-top:0">
+        ⚠️ いまローカルのファイル（file://）を開いています。この状態ではQRやリンクを作れません。<br>
+        先にネット上へ公開し、その <b>https://… のアドレス</b>を下に入れてください。
+      </div>`:''}
+    ${isLoopback()&&!(st.cfg.baseUrl||'').trim()?`
+      <div class="err" style="margin-top:0">
+        ⚠️ このアドレス（localhost）はこのパソコンの中だけのものです。相手のiPhoneからは開けません。<br>
+        公開後の <b>https://… のアドレス</b>を下に入れてください。
+      </div>`:''}
+    ${isLan()&&!(st.cfg.baseUrl||'').trim()?`
+      <div class="tip" style="margin-top:0">
+        ℹ️ いまは家庭内ネットワークのアドレスです。相手のiPhoneが<b>同じWi-Fi</b>につながっていれば開けますが、
+        外出先では使えません。ネット上に公開したアドレスを入れておくのが確実です。
+      </div>`:''}
+    <div class="lbl" style="margin-bottom:4px">公開したアドレス（QR・リンクはここを元に作ります）</div>
+    <input type="text" id="burl" value="${esc(st.cfg.baseUrl|| (pageUrlOk()&&!isLoopback() ? location.origin+location.pathname : ''))}"
+      placeholder="https://ユーザー名.github.io/リポジトリ名/" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="row"><button class="btn ghost" data-act="saveburl">アドレスを保存</button></div>
+
+    <div class="row" style="margin-top:12px">
+      <button class="btn teal" data-act="qr" ${st.cfg.ai==='gemini'&&st.cfg.aiKey&&shareBase()?'':'disabled'}>${st.qr?'✕ QRをとじる':'📷 QRコードを出す'}</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" data-act="share" ${st.cfg.ai==='gemini'&&st.cfg.aiKey&&shareBase()?'':'disabled'}>📤 設定リンクを送る</button>
+    </div>
+    ${st.qr?`
+      <div style="text-align:center;margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px">
+        ${st.qr}
+        <div class="lbl" style="margin:10px 0 0">相手のiPhoneのカメラを向けて、出てきた通知をタップ<br>
+        （画面の明るさを上げ、20〜30cmほど離すと読みやすくなります）</div>
+      </div>
+      ${st.shareUrl?`<div class="lbl" style="margin-top:8px">QRの中身：${esc(st.shareUrl.slice(0,42))}… （${st.shareUrl.length}文字）</div>`:''}
+      <div class="err">このQRにはAPIキーが入っています。人前で表示しないでください。</div>
+    `:''}
+    ${st.shareUrl?`
+      <div class="lbl" style="margin-top:10px">このリンクを相手のiPhoneのSafariで開くと、キーが自動で入ります</div>
+      <textarea id="surl" rows="3" readonly style="font-size:12px">${esc(st.shareUrl)}</textarea>
+      <div class="row"><button class="btn ghost" data-act="copyurl">📋 コピー</button></div>
+      <div class="err">このリンクにはAPIキーが入っています。家族以外に送らないでください。渡し終えたらメッセージは削除を。</div>
+    `:''}
+
+    <div class="lbl" style="margin-top:22px">記録のもち運び</div>
+    <div class="row" style="margin-top:0">
+      <button class="btn ghost" data-act="export">書き出す</button>
+      <button class="btn ghost" data-act="import">読みこむ</button>
+    </div>
+    <input type="file" id="impf" accept="application/json,.json" style="display:none">
+    ${st.imported?`<div class="fb"><div class="p">✓ ${st.imported}日ぶんの記録を読みこみました</div></div>`:''}
+    <div class="note">記録・⭐はこの端末に保存されます。端末を替えるまえに書き出してください。</div>
+  </div>`;
+}
+
+/* ---------- 動作 ---------- */
+/* 受け取ったJSONから台本を作って記録する（API経由でも、はりつけでも同じ道を通る） */
+function makeEntryFrom(r){
+  const src=r.lines||[];
+  const expl={};
+  src.forEach(l=>{
+    if(!l||!l.en) return;
+    if((l.words&&l.words.length)||(l.keys&&l.keys.length))
+      expl[l.en]={words:l.words||[], keys:l.keys||[], tip:l.tip||''};
+  });
+  const e={
+    id:Date.now(), date:today(), kind:st.mode,
+    title:r.title||(st.mode==='scene'?st.scene:'きょうの日記'),
+    source:(st.mode==='scene'?st.memo:st.diary).trim(),
+    lines:src.map(l=>({sp:l.sp||'B', jp:l.jp||'', en:l.en||'', kana:l.kana||''})).filter(l=>l.en),
+    expl:expl, cleared:{}, at:Date.now()
+  };
+  if(!e.lines.length) throw new Error('format');
+  addEntry(e);
+  st.set=e; st.idx=0; st.reps=0; st.result=null; st.feedback=null; st.showExpl=false; st.playIdx=0;
+  st.screen='script';
+}
+
+async function build(){
+  const m=document.getElementById('memo'), d=document.getElementById('diary');
+  if(m) st.memo=m.value;
+  if(d) st.diary=d.value;
+  if(st.mode==='diary'&&st.diary.trim().length<4){ st.err='日記を書いてね'; paint(); return; }
+  const prompt = st.mode==='scene' ? P_SCENE(st.scene,st.memo) : P_DIARY(st.diary);
+  if(st.cfg.ai==='paste'){
+    st.pastePrompt=prompt; st.pasteIn=''; st.err=''; st.screen='paste'; paint(); window.scrollTo(0,0); return;
+  }
+  st.loading=true; st.err=''; paint();
+  try{
+    makeEntryFrom(parseJSON(await ask(prompt)));
+  }catch(err){
+    const m=String(err&&err.message||err);
+    st.err = m.indexOf('429')>=0 ? 'きょうの無料ぶんを使いきったみたい。あしたリセットされます。今日は「ないぞう」の台本で練習しよう。'
+           : m.indexOf('key')>=0 ? 'AIのキーが正しくないようです。設定タブで入れなおしてね。'
+           : m.indexOf('401')>=0 ? '合いことばが違うようです。設定タブを確認してね。'
+           : m.indexOf('noai')>=0? 'まだAIをつないでいません。設定タブを見てね。'
+           : m.indexOf('format')>=0?'受け取った形が違うみたい。もう一度おしてね。'
+           : '台本をつくれませんでした。通信を確かめて、もう一度おしてね。';
+  }
+  st.loading=false; paint();
+}
+
+function fetchExpl(){
+  const l=line(); if(!l) return;
+  st.set.expl=st.set.expl||{};
+  if(st.set.expl[l.en]) return;
+  /* 台本生成のときに解説もまとめて受け取っているので、ここでは追加の通信をしない。
+     取りこぼした行だけ内蔵辞書で補う（＝1セッション1リクエストを守る）。 */
+  st.set.expl[l.en]=localExpl(l.en);
+  save(); paint();
+}
+
+function listen(target,done){
+  if(!SR) return;
+  const r=new SR();
+  r.lang='en-US'; r.continuous=false; r.interimResults=false; r.maxAlternatives=3;
+  let got=false;
+  r.onresult=e=>{
+    got=true;
+    const alts=Array.prototype.map.call(e.results[0],a=>a.transcript);
+    let best=alts[0], bj=judge(target,alts[0]);
+    alts.slice(1).forEach(a=>{ const j=judge(target,a); if(j.score>bj.score){best=a;bj=j;} });
+    done(best,bj);
+  };
+  r.onerror=()=>{ st.listening=false; paint(); };
+  r.onend=()=>{ st.listening=false; if(!got) paint(); };
+  st.listening=true; paint();
+  try{ r.start(); }catch(e){ st.listening=false; paint(); }
+  setTimeout(()=>{ try{ r.stop(); }catch(e){} },9000);
+}
+
+async function scoreLine(target,heard){
+  const j=judge(target,heard);
+  st.heard=heard; st.result=j; st.feedback=null;
+  st.set.cleared=st.set.cleared||{};
+  st.set.cleared[st.idx]=Math.max(st.set.cleared[st.idx]||0,j.stars);
+  st.stars+=j.stars; save(); paint();
+  if(!aiReady()||!st.cfg.aiFb){ st.feedback=localFeedback(j); paint(); return; }
+  try{ st.feedback=parseJSON(await ask(P_FB(target,heard,j.score))); }
+  catch(e){ st.feedback=localFeedback(j); }
+  paint();
+}
+
+function readAll(i){
+  const L=lines(); if(i>=L.length) return;
+  say(L[i].en, st.cfg.rate, voiceOf(L[i].sp), ()=>setTimeout(()=>readAll(i+1),400));
+}
+function nextLine(){
+  const L=lines();
+  if(st.idx+1>=L.length){ st.screen='play'; st.playIdx=0; }
+  else { st.idx++; st.reps=0; st.result=null; st.feedback=null; st.heard=''; st.showExpl=false; }
+  paint();
+}
+function advancePlay(){
+  st.playIdx++; paint();
+  const cur=lines()[st.playIdx];
+  if(cur&&cur.sp!==st.myRole) setTimeout(playHear,500);
+}
+function playHear(){
+  const cur=lines()[st.playIdx]; if(!cur) return;
+  say(cur.en, st.cfg.rate, voiceOf(cur.sp), ()=>setTimeout(advancePlay,500));
+}
+function startPack(i){
+  const p=PACKS[i]; if(!p) return;
+  const e={ id:Date.now(), date:today(), kind:'pack', title:p.title, source:'ないぞうの台本',
+            lines:p.lines.map(l=>({sp:l.sp,jp:l.jp,en:l.en,kana:l.kana})), expl:{}, cleared:{}, at:Date.now() };
+  addEntry(e);
+  st.set=e; st.idx=0; st.reps=0; st.result=null; st.feedback=null; st.showExpl=false; st.playIdx=0;
+  st.screen='script'; paint(); window.scrollTo(0,0);
+}
+
+function openRec(id){
+  const e=findEntry(id); if(!e) return;
+  e.expl=e.expl||{}; e.cleared=e.cleared||{};
+  st.set=e; st.tab='make'; st.screen='script';
+  st.idx=0; st.reps=0; st.result=null; st.feedback=null; st.showExpl=false; st.playIdx=0;
+  paint(); window.scrollTo(0,0);
+}
+/* 共有に使えるURLかどうか。file:// で開いていると origin が "null" になり、
+   QRの中身がURLとして成立せず、iPhoneのカメラが「使用可能なデータが見つかりません」と出す。 */
+function pageUrlOk(){ return /^https?:$/i.test(location.protocol); }
+function isLoopback(){ return /^(localhost|127\.|\[?::1)/i.test(location.hostname); }
+function isLan(){ return /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname); }
+function shareBase(){
+  const b=(st.cfg.baseUrl||'').trim();
+  if(/^https?:\/\//i.test(b)) return b.split('#')[0];
+  if(pageUrlOk() && !isLoopback()) return location.origin+location.pathname;  /* localhostは相手から開けない */
+  return '';
+}
+function makeSetupUrl(){
+  const base=shareBase();
+  if(!base) throw new Error('nobase');
+  /* 短いほどQRが粗くなり読み取りやすい。1|キー|速さ|判定|モデル の形式 */
+  const p=['1', st.cfg.aiKey, st.cfg.rate, st.cfg.judge, st.cfg.gModel].join('|');
+  const b=btoa(unescape(encodeURIComponent(p))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return base+'#s='+b;
+}
+function importJSON(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const o=JSON.parse(rd.result);
+      const inc=o.rec||{};
+      Object.keys(inc).forEach(d=>{
+        st.rec[d]=st.rec[d]||[];
+        inc[d].forEach(e=>{ if(!st.rec[d].some(x=>String(x.id)===String(e.id))) st.rec[d].push(e); });
+      });
+      st.stars=Math.max(st.stars||0, o.stars||0);
+      save(); st.err=''; st.imported=Object.keys(inc).length;
+    }catch(e){ st.err='そのファイルは読みこめませんでした。'; }
+    paint();
+  };
+  rd.readAsText(file);
+}
+
+function exportJSON(){
+  const blob=new Blob([JSON.stringify({rec:st.rec,stars:st.stars},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='oyako-eigo-'+today()+'.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---------- イベント ---------- */
+app.addEventListener('click', e=>{
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  unlockAudio();
+  const a=el.dataset.act, v=el.dataset.v;
+  switch(a){
+    case 'tab': shutUp(); st.tab=v; paint(); window.scrollTo(0,0); break;
+    case 'mode': st.mode=v; st.err=''; paint(); break;
+    case 'scene': { const m=document.getElementById('memo'); if(m) st.memo=m.value; st.scene=v; paint(); break; }
+    case 'build': build(); break;
+    case 'say': say(el.dataset.text, parseFloat(el.dataset.rate)||st.cfg.rate, parseInt(el.dataset.vi)||0); break;
+    case 'readall': readAll(0); break;
+    case 'stop': shutUp(); break;
+    case 'godrill': st.screen='drill'; st.idx=0; st.reps=0; st.result=null; st.feedback=null; st.showExpl=false; paint(); window.scrollTo(0,0); break;
+    case 'goplay': st.screen='play'; st.playIdx=0; paint(); window.scrollTo(0,0); break;
+    case 'script': shutUp(); st.screen='script'; paint(); window.scrollTo(0,0); break;
+    case 'home': shutUp(); st.screen='home'; st.set=null; st.scene=''; st.memo=''; st.diary=''; paint(); break;
+    case 'expl': st.showExpl=!st.showExpl; paint(); if(st.showExpl) fetchExpl(); break;
+    case 'rep': st.reps=Math.min(3,st.reps+1); paint(); break;
+    case 'prev': st.idx--; st.reps=0; st.result=null; st.feedback=null; st.showExpl=false; paint(); break;
+    case 'next': nextLine(); window.scrollTo(0,0); break;
+    case 'mic': listen(el.dataset.text, h=>scoreLine(el.dataset.text,h)); break;
+    case 'dict': { const i=document.getElementById('dict'); if(i&&i.value.trim()) scoreLine(el.dataset.text,i.value.trim()); break; }
+    case 'role': st.myRole=v; st.playIdx=0; paint(); break;
+    case 'playhear': playHear(); break;
+    case 'playmic': { const cur=lines()[st.playIdx]; if(!cur) return;
+      listen(cur.en,(h,j)=>{
+        st.set.cleared=st.set.cleared||{};
+        st.set.cleared[st.playIdx]=Math.max(st.set.cleared[st.playIdx]||0,j.stars);
+        st.stars+=j.stars; save(); advancePlay();
+      }); break; }
+    case 'playdict': { const i=document.getElementById('pdict'); if(!i||!i.value.trim()) return;
+      const cur=lines()[st.playIdx], j=judge(cur.en,i.value.trim());
+      st.set.cleared=st.set.cleared||{};
+      st.set.cleared[st.playIdx]=Math.max(st.set.cleared[st.playIdx]||0,j.stars);
+      st.stars+=j.stars; save(); advancePlay(); break; }
+    case 'skip': advancePlay(); break;
+    case 'replay': st.playIdx=0; paint(); break;
+    case 'mon': { let mm=st.cal.m+parseInt(v), yy=st.cal.y;
+      if(mm<0){mm=11;yy--;} if(mm>11){mm=0;yy++;}
+      st.cal={y:yy,m:mm}; st.calSel=null; paint(); break; }
+    case 'day': st.calSel=(st.calSel===v?null:v); paint(); break;
+    case 'openrec': openRec(v); break;
+    case 'delrec': { const e2=findEntry(v); if(!e2) return;
+      st.rec[e2.date]=st.rec[e2.date].filter(x=>String(x.id)!==String(v));
+      if(!st.rec[e2.date].length) delete st.rec[e2.date];
+      save(); paint(); break; }
+    case 'phq': { const i=document.getElementById('phq'); if(i) st.phQ=i.value; paint(); break; }
+    case 'phsort': { const i=document.getElementById('phq'); if(i) st.phQ=i.value; st.phSort=v; paint(); break; }
+    case 'jmode': st.cfg.judge=v; save(); paint(); break;
+    case 'rate': st.cfg.rate=parseFloat(v); save(); paint(); break;
+    case 'pack': startPack(parseInt(v)); break;
+    case 'ai': st.cfg.ai=v; save(); paint(); break;
+    case 'aifb': st.cfg.aiFb=(v==='1'); save(); paint(); break;
+    case 'testv': {
+      const sel=document.getElementById(v==='B'?'vB':'vA');
+      if(sel){ if(v==='B') st.cfg.voiceB=sel.value; else st.cfg.voiceA=sel.value; save(); }
+      say(v==='B' ? "OK. I will get up." : "Good morning. Did you sleep well?", st.cfg.rate, v==='B'?1:0);
+      break;
+    }
+    case 'savec': { const k=document.getElementById('ckey'); if(k) st.cfg.keyC=k.value.trim(); save(); paint(); break; }
+    case 'cmodel': st.cfg.cModel=v; save(); paint(); break;
+    case 'copy': {
+      const t=document.getElementById('pp'); if(!t) return;
+      const done=()=>{ el.textContent='✓ コピーしました'; };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(st.pastePrompt).then(done).catch(()=>{ t.select(); });
+      } else { t.removeAttribute('readonly'); t.select(); t.setSelectionRange(0,99999);
+        try{ document.execCommand('copy'); done(); }catch(e){} t.setAttribute('readonly','readonly'); }
+      break;
+    }
+    case 'loadpaste': {
+      const i=document.getElementById('pi'); if(!i) return;
+      st.pasteIn=i.value;
+      try{ makeEntryFrom(parseJSON(st.pasteIn)); st.err=''; }
+      catch(e){ st.err='うまく読みこめませんでした。{ からはじまる答えを、まるごと貼ってね。'; }
+      paint(); window.scrollTo(0,0); break;
+    }
+    case 'saveai': { const k=document.getElementById('aikey'); if(k) st.cfg.aiKey=k.value.trim(); save(); paint(); break; }
+    case 'savesrv': { const s=document.getElementById('srv'), k=document.getElementById('appkey');
+      if(s&&s.value.trim()) st.cfg.server=s.value.trim();
+      if(k) st.cfg.appKey=k.value.trim(); save(); paint(); break; }
+    case 'export': exportJSON(); break;
+    case 'import': { const f=document.getElementById('impf'); if(f) f.click(); break; }
+    case 'saveburl': {
+      const i=document.getElementById('burl');
+      if(i){
+        let u=i.value.trim();
+        if(u && !/^https?:\/\//i.test(u)) u='https://'+u;
+        st.cfg.baseUrl=u; st.qr=''; st.shareUrl='';
+        st.err = (u && !/^https:\/\/[^\/\s]+\./i.test(u)) ? 'アドレスの形が正しくないようです（https://… の形で入れてください）' : '';
+        save();
+      }
+      paint(); break;
+    }
+    case 'qr': {
+      if(st.qr){ st.qr=''; st.shareUrl=''; paint(); break; }
+      try{
+        const u=makeSetupUrl();
+        st.qr=qrSvg(u, 300); st.shareUrl=u; st.err='';
+      }catch(e){
+        st.err = String(e.message||e).indexOf('nobase')>=0
+          ? '公開したアドレスを先に入れてください（https://… の形）。'
+          : 'QRを作れませんでした。リンクをコピーして送ってください。';
+        st.qr='';
+      }
+      paint(); break;
+    }
+    case 'share': {
+      try{ st.shareUrl=makeSetupUrl(); }
+      catch(e){ st.err='公開したアドレスを先に入れてください（https://… の形）。'; paint(); break; }
+      if(navigator.share){ navigator.share({title:'えいごだいほんの設定', url:st.shareUrl}).catch(()=>{}); }
+      paint(); break;
+    }
+    case 'copyurl': {
+      const t=document.getElementById('surl'); if(!t) return;
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(st.shareUrl).then(()=>{el.textContent='✓ コピーしました';}).catch(()=>{t.select();}); }
+      else { t.removeAttribute('readonly'); t.select(); try{document.execCommand('copy'); el.textContent='✓ コピーしました';}catch(e){} t.setAttribute('readonly','readonly'); }
+      break;
+    }
+  }
+});
+app.addEventListener('change', e=>{
+  if(e.target.id==='impf' && e.target.files && e.target.files[0]) importJSON(e.target.files[0]);
+  if(e.target.id==='vA'){ st.cfg.voiceA=e.target.value; save(); say('Good morning.', st.cfg.rate, 0); }
+  if(e.target.id==='vB'){ st.cfg.voiceB=e.target.value; save(); say('OK. I will get up.', st.cfg.rate, 1); }
+});
+app.addEventListener('input', e=>{
+  if(e.target.id==='memo')  st.memo=e.target.value;
+  if(e.target.id==='diary') st.diary=e.target.value;
+  if(e.target.id==='phq')   st.phQ=e.target.value;
+  if(e.target.id==='pi')    st.pasteIn=e.target.value;
+  if(e.target.id==='burl')  st.cfg.baseUrl=e.target.value;
+});
+app.addEventListener('keydown', e=>{
+  if(e.key==='Enter'&&e.target.id==='phq'){ e.preventDefault(); st.phQ=e.target.value; paint(); }
+});
+document.addEventListener('touchend', unlockAudio, {once:true, passive:true});
+document.addEventListener('mousedown', unlockAudio, {once:true});
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) shutUp(); });
+
+/* 別の端末から渡された設定リンク（#s=…）があれば取りこむ */
+function absorbSetupLink(){
+  const m=(location.hash||'').match(/[#&]s=([A-Za-z0-9\-_]+)/);
+  if(!m) return false;
+  try{
+    let b=m[1].replace(/-/g,'+').replace(/_/g,'/');
+    while(b.length%4) b+='=';
+    const raw=decodeURIComponent(escape(atob(b)));
+    if(raw.charAt(0)==='{'){                    /* 旧形式（JSON） */
+      const o=JSON.parse(raw);
+      if(o.k){ st.cfg.aiKey=o.k; st.cfg.ai=o.ai||'gemini'; }
+      if(o.gm) st.cfg.gModel=o.gm;
+      if(o.rate) st.cfg.rate=o.rate;
+      if(o.judge) st.cfg.judge=o.judge;
+    }else{                                       /* 新形式（1|キー|速さ|判定|モデル） */
+      const p=raw.split('|');
+      if(p[0]!=='1'||!p[1]) return false;
+      st.cfg.aiKey=p[1]; st.cfg.ai='gemini';
+      if(p[2]) st.cfg.rate=parseFloat(p[2])||st.cfg.rate;
+      if(p[3]) st.cfg.judge=p[3];
+      if(p[4]) st.cfg.gModel=p[4];
+    }
+    save();
+    return true;
+  }catch(e){ return false; }
+  finally{
+    /* キーがURLや履歴に残らないよう、すぐ消す */
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; }
+  }
+}
+
+load();
+const absorbed = absorbSetupLink();
+paint();
+if(absorbed){ st.tab='cfg'; st.setupDone=true; paint(); }
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
